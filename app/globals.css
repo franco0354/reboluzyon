@@ -111,3 +111,43 @@ body {
   color: var(--color-ember);
   transition-delay: 150ms;
 }
+
+/* Button hover effects — same delayed hover-in + corner brackets as .card */
+.btn {
+  position: relative;
+  transition:
+    border-color 300ms ease,
+    background-color 300ms ease,
+    color 300ms ease,
+    transform 300ms ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  transition-delay: 150ms;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  pointer-events: none;
+  --corner-len: 8px;
+  background:
+    linear-gradient(to right, var(--btn-corner, var(--color-ember)), var(--btn-corner, var(--color-ember))) top left / var(--corner-len) 2px no-repeat,
+    linear-gradient(to bottom, var(--btn-corner, var(--color-ember)), var(--btn-corner, var(--color-ember))) top left / 2px var(--corner-len) no-repeat,
+    linear-gradient(to left, var(--btn-corner, var(--color-ember)), var(--btn-corner, var(--color-ember))) top right / var(--corner-len) 2px no-repeat,
+    linear-gradient(to bottom, var(--btn-corner, var(--color-ember)), var(--btn-corner, var(--color-ember))) top right / 2px var(--corner-len) no-repeat,
+    linear-gradient(to right, var(--btn-corner, var(--color-ember)), var(--btn-corner, var(--color-ember))) bottom left / var(--corner-len) 2px no-repeat,
+    linear-gradient(to top, var(--btn-corner, var(--color-ember)), var(--btn-corner, var(--color-ember))) bottom left / 2px var(--corner-len) no-repeat,
+    linear-gradient(to left, var(--btn-corner, var(--color-ember)), var(--btn-corner, var(--color-ember))) bottom right / var(--corner-len) 2px no-repeat,
+    linear-gradient(to top, var(--btn-corner, var(--color-ember)), var(--btn-corner, var(--color-ember))) bottom right / 2px var(--corner-len) no-repeat;
+  opacity: 0;
+  transition:
+    --corner-len 450ms ease,
+    opacity 300ms ease;
+}
+.btn:hover::after {
+  --corner-len: 16px;
+  opacity: 1;
+  transition-delay: 150ms;
+}

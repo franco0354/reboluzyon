@@ -194,13 +194,13 @@ export default function Home() {
             <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               <a
                 href="/api/download?file=exe"
-                className="rounded-md bg-ember px-8 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-ember-dim"
+                className="btn rounded-md bg-ember px-8 py-3.5 text-sm font-semibold text-black [--btn-corner:rgb(0_0_0/0.55)] hover:bg-ember-dim"
               >
                 Download for Windows
               </a>
               <a
                 href="#features"
-                className="rounded-md border border-border px-8 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-ember hover:text-ember"
+                className="btn rounded-md border border-border px-8 py-3.5 text-sm font-semibold text-foreground hover:border-ember hover:text-ember"
               >
                 Explore the Game
               </a>
@@ -668,7 +668,7 @@ export default function Home() {
             </p>
             <a
               href="#download"
-              className="mt-8 inline-block rounded-md bg-ember px-8 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-ember-dim"
+              className="btn mt-8 inline-block rounded-md bg-ember px-8 py-3.5 text-sm font-semibold text-black [--btn-corner:rgb(0_0_0/0.55)] hover:bg-ember-dim"
             >
               Download REBOLUZYON
             </a>
