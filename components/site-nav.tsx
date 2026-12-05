@@ -2,19 +2,70 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
-const links = [
-  { href: "/#story", label: "Story", types: ["nav-back"] },
-  { href: "/#modes", label: "Modes", types: ["nav-back"] },
-  { href: "/#survivors", label: "Survivors", types: ["nav-back"] },
-  { href: "/#world", label: "The World", types: ["nav-back"] },
-  { href: "/#roadmap", label: "Roadmap", types: ["nav-back"] },
+const links: { href: string; label: string; id?: string; types: string[] }[] = [
+  { href: "/#story", label: "Story", id: "story", types: ["nav-back"] },
+  { href: "/#modes", label: "Modes", id: "modes", types: ["nav-back"] },
+  { href: "/#survivors", label: "Survivors", id: "survivors", types: ["nav-back"] },
+  { href: "/#world", label: "The World", id: "world", types: ["nav-back"] },
+  { href: "/#roadmap", label: "Roadmap", id: "roadmap", types: ["nav-back"] },
   { href: "/docs", label: "Docs", types: ["nav-forward"] },
+];
+
+// Every section on the homepage, in order — ids without a nav link
+// (features, tech, download) still clear the highlight as you pass them.
+const sectionIds = [
+  "story",
+  "modes",
+  "features",
+  "survivors",
+  "world",
+  "tech",
+  "roadmap",
+  "download",
 ];
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const onScroll = () => {
+      if (window.scrollY < 200) {
+        setActiveSection(null);
+        return;
+      }
+      const marker = window.scrollY + window.innerHeight * 0.4;
+      let current: string | null = null;
+      for (const el of sections) {
+        if (el.getBoundingClientRect().top + window.scrollY <= marker) {
+          current = el.id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    const raf = requestAnimationFrame(onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [pathname]);
+
+  const isActive = (l: (typeof links)[number]) =>
+    l.id
+      ? pathname === "/" && activeSection === l.id
+      : pathname.startsWith("/docs");
 
   return (
     <header
@@ -42,15 +93,32 @@ export function SiteNav() {
               key={l.href}
               href={l.href}
               transitionTypes={l.types}
-              className="text-sm text-muted transition-colors hover:text-ember"
+              aria-current={isActive(l) ? (l.id ? "location" : "page") : undefined}
+              className={`relative text-sm transition-colors hover:text-ember ${
+                isActive(l) ? "text-ember" : "text-muted"
+              }`}
             >
               {l.label}
+              <span
+                className={`absolute -bottom-2 left-0 h-0.5 w-full rounded-full bg-ember transition-opacity duration-300 ${
+                  isActive(l) ? "opacity-100" : "opacity-0"
+                }`}
+              />
             </Link>
           ))}
           <Link
             href="/#download"
             transitionTypes={["nav-back"]}
-            className="rounded-md bg-ember px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-ember-dim"
+            aria-current={
+              pathname === "/" && activeSection === "download"
+                ? "location"
+                : undefined
+            }
+            className={`rounded-md px-4 py-2 text-sm font-semibold text-black transition-colors ${
+              pathname === "/" && activeSection === "download"
+                ? "bg-ember-dim ring-1 ring-ember/60"
+                : "bg-ember hover:bg-ember-dim"
+            }`}
           >
             Download
           </Link>
@@ -82,7 +150,14 @@ export function SiteNav() {
                 href={l.href}
                 transitionTypes={l.types}
                 onClick={() => setOpen(false)}
-                className="rounded-md px-3 py-2.5 text-sm text-muted hover:bg-surface-2 hover:text-ember"
+                aria-current={
+                  isActive(l) ? (l.id ? "location" : "page") : undefined
+                }
+                className={`rounded-md px-3 py-2.5 text-sm transition-colors ${
+                  isActive(l)
+                    ? "bg-surface-2 text-ember"
+                    : "text-muted hover:bg-surface-2 hover:text-ember"
+                }`}
               >
                 {l.label}
               </Link>
@@ -91,7 +166,16 @@ export function SiteNav() {
               href="/#download"
               transitionTypes={["nav-back"]}
               onClick={() => setOpen(false)}
-              className="mt-2 rounded-md bg-ember px-3 py-2.5 text-center text-sm font-semibold text-black"
+              aria-current={
+                pathname === "/" && activeSection === "download"
+                  ? "location"
+                  : undefined
+              }
+              className={`mt-2 rounded-md px-3 py-2.5 text-center text-sm font-semibold text-black ${
+                pathname === "/" && activeSection === "download"
+                  ? "bg-ember-dim"
+                  : "bg-ember"
+              }`}
             >
               Download
             </Link>
