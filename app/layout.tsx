@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "REBOLUZYON — Survive the Philippine City",
+  title: "REBOLUZYON",
   description:
     "A third-person zombie survival game built in Unity 6. Fight waves of the undead, scavenge for loot, and outlast rival survivors across a fallen Philippine city.",
 };
