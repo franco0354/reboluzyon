@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { AosInit } from "@/components/aos-init";
+import { PageTransition } from "@/components/page-transition";
 import { SiteNav } from "@/components/site-nav";
 import { SmoothScroll } from "@/components/smooth-scroll";
 
@@ -169,6 +170,7 @@ export default function Home() {
       <SmoothScroll />
       <SiteNav />
 
+      <PageTransition>
       <main id="top" className="flex-1">
         {/* Hero */}
         <section className="grid-bg relative overflow-hidden pt-16">
@@ -215,7 +217,7 @@ export default function Home() {
               </a>
             </div>
             <p className="mt-3 font-mono text-xs text-muted">
-              Free · Windows · v0.1.2 — instant download, no redirect
+              Free · Windows · v0.1.3 — instant download, no redirect
             </p>
             <a
               href="#story"
@@ -625,7 +627,7 @@ export default function Home() {
               Get REBOLUZYON for Windows
             </h2>
             <p className="mt-4 text-muted">
-              Free to play · Version 0.1.2. Pick your installer — the download
+              Free to play · Version 0.1.3. Pick your installer — the download
               starts instantly, no itch.io redirect needed.
             </p>
           </div>
@@ -747,6 +749,7 @@ export default function Home() {
           </p>
         </div>
       </footer>
+      </PageTransition>
     </>
   );
 }
