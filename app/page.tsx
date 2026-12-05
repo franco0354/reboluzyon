@@ -745,7 +745,7 @@ export default function Home() {
             Rebolu<span className="text-ember">Zyon</span>
           </p>
           <p className="text-xs">
-            Built with Unity 6 · REBOLUZYON 2036
+            Survive the fall. Outlast the living.
           </p>
         </div>
       </footer>
