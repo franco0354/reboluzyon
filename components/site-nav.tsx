@@ -100,8 +100,8 @@ export function SiteNav() {
             >
               {l.label}
               <span
-                className={`absolute -bottom-2 left-0 h-0.5 w-full rounded-full bg-ember transition-opacity duration-300 ${
-                  isActive(l) ? "opacity-100" : "opacity-0"
+                className={`absolute -bottom-2 left-0 h-0.5 w-full origin-center rounded-full bg-ember transition-transform duration-300 ease-out ${
+                  isActive(l) ? "scale-x-100" : "scale-x-0"
                 }`}
               />
             </Link>
