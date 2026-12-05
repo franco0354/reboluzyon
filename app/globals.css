@@ -151,3 +151,11 @@ body {
   opacity: 1;
   transition-delay: 150ms;
 }
+
+/* Opt-out for specific cards — no border highlight or corner brackets on hover */
+.card-plain:hover {
+  border-color: var(--color-border);
+}
+.card-plain::after {
+  display: none;
+}

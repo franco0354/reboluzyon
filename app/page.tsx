@@ -392,7 +392,7 @@ export default function Home() {
                 data-aos="fade-up"
                 data-aos-delay={i * 100}
               >
-                <div className="card h-full rounded-xl border border-border bg-surface p-6">
+                <div className="card card-plain h-full rounded-xl border border-border bg-surface p-6">
                   <div className="card-bar mb-4 h-1 w-10 rounded bg-ember/70" />
                   <h3 className="text-lg font-semibold">{f.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-muted">{f.description}</p>
