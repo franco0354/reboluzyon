@@ -90,19 +90,28 @@ const survivors = [
 ];
 
 const stats = [
-  { value: "Unity 6", label: "6000.3.2f1 Engine" },
+  { value: "Unity 6", label: "Game Engine" },
   { value: "20", label: "Zombie Spawn Points" },
   { value: "67", label: "Surprise Ambush Zones" },
   { value: "2", label: "Game Modes" },
 ];
 
 const tech = [
-  "Unity 6000.3.2f1",
+  "Unity 6",
   "Universal Render Pipeline",
   "NavMesh AI Pathfinding",
   "Input System",
   "Animator + Mixamo Rigs",
   "Object Pooling",
+];
+
+const requirements = [
+  { label: "OS", value: "Windows 10 64-bit (21H2+)" },
+  { label: "CPU", value: "Intel Core i5-8400 / Ryzen 5 2600" },
+  { label: "RAM", value: "8 GB" },
+  { label: "GPU", value: "GTX 1060 6GB / RX 580" },
+  { label: "DirectX", value: "Version 12" },
+  { label: "Storage", value: "5 GB free space" },
 ];
 
 const inDevelopment = [
@@ -669,6 +678,28 @@ export default function Home() {
             </div>
           </div>
 
+          <div
+            className="mx-auto mt-12 max-w-3xl rounded-xl border border-border bg-surface p-6"
+            data-aos="fade-up"
+          >
+            <p className="font-mono text-xs tracking-widest text-ember uppercase">
+              {"// Minimum Requirements"}
+            </p>
+            <dl className="mt-5 grid gap-x-8 sm:grid-cols-2">
+              {requirements.map((r) => (
+                <div
+                  key={r.label}
+                  className="flex items-baseline justify-between gap-4 border-b border-border/60 py-3"
+                >
+                  <dt className="font-mono text-xs tracking-widest text-muted uppercase">
+                    {r.label}
+                  </dt>
+                  <dd className="text-right text-sm font-semibold">{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
           <p className="mt-8 text-center text-xs text-muted">
             Serving files directly from{" "}
             <a
@@ -712,7 +743,7 @@ export default function Home() {
             Rebolu<span className="text-ember">Zyon</span>
           </p>
           <p className="text-xs">
-            Built with Unity 6000.3.2f1 · REBOLUZYON 2036
+            Built with Unity 6 · REBOLUZYON 2036
           </p>
         </div>
       </footer>
