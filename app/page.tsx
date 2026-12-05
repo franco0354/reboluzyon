@@ -48,6 +48,47 @@ const world = [
   { name: "Living Streets", detail: "Road props and ticket machines line the streets, making the city feel lived-in — before it died." },
 ];
 
+const modes = [
+  {
+    title: "Wave Survival",
+    image: "/mode-survival.jpg",
+    description:
+      "Hold the line against escalating rounds of the undead. Every wave hits harder, faster, and meaner — how long can you last?",
+    tag: "ZombieSpawner + RoundManager",
+  },
+  {
+    title: "Battle Royale",
+    image: "/mode-battleroyale.jpg",
+    description:
+      "You're not alone in the dead city. Rival survivors drop in hunting the same loot — and you. Last one standing walks away.",
+    tag: "RivalSurvivorSpawner + BattleRoyaleHUD",
+  },
+];
+
+const survivors = [
+  {
+    name: "Soldier",
+    role: "Assault",
+    image: "/portrait-soldier.png",
+    description:
+      "The standard-issue survivor. A gas-masked rifleman built for sustained frontline combat — the first face the horde learns to fear.",
+  },
+  {
+    name: "Recon",
+    role: "Scout",
+    image: "/portrait-recon.png",
+    description:
+      "Hooded, goggled, and gone before you hear him. Recon spots ambushes before they spring and loots fast.",
+  },
+  {
+    name: "Cyber",
+    role: "Heavy",
+    image: "/portrait-cyber.png",
+    description:
+      "Experimental powered armor salvaged from the lab that started it all. Slower, louder, and nearly impossible to put down.",
+  },
+];
+
 const stats = [
   { value: "Unity 6", label: "6000.3.2f1 Engine" },
   { value: "20", label: "Zombie Spawn Points" },
@@ -288,6 +329,49 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Game Modes */}
+        <section id="modes" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+          <div className="max-w-2xl" data-aos="fade-up">
+            <p className="font-mono text-xs tracking-widest text-ember uppercase">
+              {"// Game Modes"}
+            </p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+              Two ways to die trying
+            </h2>
+            <p className="mt-4 text-muted">
+              Pick your poison — hold out against the endless horde, or outlast
+              every other survivor left in the city.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:gap-6">
+            {modes.map((m, i) => (
+              <article
+                key={m.title}
+                data-aos={i === 0 ? "fade-right" : "fade-left"}
+              >
+                <div className="card-zoom relative overflow-hidden rounded-xl border border-border">
+                  <Image
+                    src={m.image}
+                    alt={`${m.title} key art`}
+                    width={1376}
+                    height={768}
+                    className="zoom-img aspect-[16/9] w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-6">
+                    <h3 className="text-xl font-semibold sm:text-2xl">{m.title}</h3>
+                    <p className="mt-2 max-w-md text-sm leading-6 text-muted">
+                      {m.description}
+                    </p>
+                    <p className="mt-3 font-mono text-xs text-ember/80">{m.tag}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         {/* Features */}
         <section id="features" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
           <div className="max-w-2xl" data-aos="fade-up">
@@ -305,14 +389,62 @@ export default function Home() {
             {features.map((f, i) => (
               <article
                 key={f.title}
-                className="group rounded-xl border border-border bg-surface p-6 transition-colors hover:border-ember/60 hover:bg-surface-2"
                 data-aos="fade-up"
                 data-aos-delay={i * 100}
               >
-                <div className="mb-4 h-1 w-10 rounded bg-ember/70 transition-all group-hover:w-16" />
-                <h3 className="text-lg font-semibold">{f.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{f.description}</p>
-                <p className="mt-4 font-mono text-xs text-ember/70">{f.tag}</p>
+                <div className="card h-full rounded-xl border border-border bg-surface p-6">
+                  <div className="card-bar mb-4 h-1 w-10 rounded bg-ember/70" />
+                  <h3 className="text-lg font-semibold">{f.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted">{f.description}</p>
+                  <p className="mt-4 font-mono text-xs text-ember/70">{f.tag}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Survivors */}
+        <section id="survivors" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+          <div className="max-w-2xl" data-aos="fade-up">
+            <p className="font-mono text-xs tracking-widest text-ember uppercase">
+              {"// Survivors"}
+            </p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+              Choose your survivor
+            </h2>
+            <p className="mt-4 text-muted">
+              Three classes. Three ways to fight. Pick the one that keeps you
+              breathing longest.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {survivors.map((s, i) => (
+              <article
+                key={s.name}
+                data-aos="fade-up"
+                data-aos-delay={i * 100}
+              >
+                <div className="card card-zoom h-full overflow-hidden rounded-xl border border-border bg-surface">
+                  <div className="overflow-hidden">
+                    <Image
+                      src={s.image}
+                      alt={`${s.name} portrait`}
+                      width={512}
+                      height={512}
+                      className="zoom-img aspect-square w-full object-cover"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <p className="font-mono text-xs tracking-widest text-ember uppercase">
+                      {s.role}
+                    </p>
+                    <h3 className="mt-1.5 text-lg font-semibold">{s.name}</h3>
+                    <p className="mt-2 text-sm leading-6 text-muted">
+                      {s.description}
+                    </p>
+                  </div>
+                </div>
               </article>
             ))}
           </div>
@@ -331,6 +463,18 @@ export default function Home() {
                   The outbreak started downtown and never stopped spreading.
                   What&apos;s left is a hauntingly familiar sprawl of houses,
                   empty streets, and a coastline nobody swims in anymore.
+                </p>
+                <div className="mt-8 overflow-hidden rounded-xl border border-border">
+                  <Image
+                    src="/map-philippine-city.png"
+                    alt="Philippine City in-game map"
+                    width={800}
+                    height={374}
+                    className="w-full object-cover"
+                  />
+                </div>
+                <p className="mt-2 font-mono text-xs text-muted">
+                  In-game: PhilippineCityScene
                 </p>
               </div>
               <div className="flex flex-col gap-4">
@@ -392,10 +536,10 @@ export default function Home() {
               {inDevelopment.map((f, i) => (
                 <article
                   key={f.title}
-                  className="relative rounded-xl border border-ember/40 bg-surface p-6 transition-colors hover:border-ember sm:p-8"
                   data-aos="zoom-in"
                   data-aos-delay={i * 150}
                 >
+                  <div className="card relative h-full rounded-xl border border-ember/40 bg-surface p-6 sm:p-8">
                   <span className="absolute right-4 top-4 rounded-full border border-ember/50 bg-ember/10 px-3 py-1 font-mono text-xs text-ember">
                     {f.badge}
                   </span>
@@ -405,6 +549,7 @@ export default function Home() {
                   <p className="mt-3 text-sm leading-6 text-muted sm:text-base sm:leading-7">
                     {f.description}
                   </p>
+                  </div>
                 </article>
               ))}
             </div>
@@ -416,14 +561,15 @@ export default function Home() {
               {onTheHorizon.map((f, i) => (
                 <article
                   key={f.title}
-                  className="rounded-xl border border-border bg-surface p-5 transition-colors hover:border-ember/50"
                   data-aos="fade-up"
                   data-aos-delay={i * 80}
                 >
-                  <h3 className="font-semibold">{f.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">
-                    {f.description}
-                  </p>
+                  <div className="card h-full rounded-xl border border-border bg-surface p-5">
+                    <h3 className="font-semibold">{f.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-muted">
+                      {f.description}
+                    </p>
+                  </div>
                 </article>
               ))}
             </div>
@@ -446,18 +592,18 @@ export default function Home() {
           </div>
 
           <div className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2 lg:gap-6">
-            <a
-              href="/api/download?file=exe"
-              className="group rounded-xl border border-ember/40 bg-surface p-6 transition-colors hover:border-ember hover:bg-surface-2"
-              data-aos="fade-right"
-            >
+            <div data-aos="fade-right">
+              <a
+                href="/api/download?file=exe"
+                className="card block rounded-xl border border-ember/40 bg-surface p-6"
+              >
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-ember px-3 py-1 font-mono text-xs font-bold text-black">
                   RECOMMENDED
                 </span>
                 <span className="font-mono text-xs text-muted">634 MB</span>
               </div>
-              <h3 className="mt-4 text-lg font-semibold group-hover:text-ember">
+              <h3 className="card-title mt-4 text-lg font-semibold">
                 ReboluZyonSetup.exe
               </h3>
               <p className="mt-1.5 text-sm leading-6 text-muted">
@@ -466,20 +612,21 @@ export default function Home() {
               <p className="mt-4 font-mono text-xs text-ember">
                 ↓ Download installer
               </p>
-            </a>
+              </a>
+            </div>
 
-            <a
-              href="/api/download?file=zip"
-              className="group rounded-xl border border-border bg-surface p-6 transition-colors hover:border-ember/60 hover:bg-surface-2"
-              data-aos="fade-left"
-            >
+            <div data-aos="fade-left">
+              <a
+                href="/api/download?file=zip"
+                className="card block rounded-xl border border-border bg-surface p-6"
+              >
               <div className="flex items-center justify-between">
                 <span className="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted">
                   PORTABLE
                 </span>
                 <span className="font-mono text-xs text-muted">746 MB</span>
               </div>
-              <h3 className="mt-4 text-lg font-semibold group-hover:text-ember">
+              <h3 className="card-title mt-4 text-lg font-semibold">
                 zombiegame-windows.zip
               </h3>
               <p className="mt-1.5 text-sm leading-6 text-muted">
@@ -488,7 +635,8 @@ export default function Home() {
               <p className="mt-4 font-mono text-xs text-ember">
                 ↓ Download zip
               </p>
-            </a>
+              </a>
+            </div>
           </div>
 
           <p className="mt-8 text-center text-xs text-muted">

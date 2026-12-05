@@ -5,9 +5,9 @@ import { useState } from "react";
 
 const links = [
   { href: "#story", label: "Story" },
-  { href: "#features", label: "Features" },
+  { href: "#modes", label: "Modes" },
+  { href: "#survivors", label: "Survivors" },
   { href: "#world", label: "The World" },
-  { href: "#tech", label: "Tech" },
   { href: "#roadmap", label: "Roadmap" },
 ];
 
