@@ -268,6 +268,36 @@ export default function Home() {
                   Corruption funded the experiment. The experiment ended the
                   world. This is how it happened.
                 </p>
+                <div className="mt-8 flex flex-col gap-6">
+                  <div>
+                    <div className="overflow-hidden rounded-xl border border-border">
+                      <Image
+                        src="/story-deadbody.jpg"
+                        alt="A dead soldier slumped against a wall in a ruined Philippine street"
+                        width={1376}
+                        height={768}
+                        className="w-full object-cover"
+                      />
+                    </div>
+                    <p className="mt-2 font-mono text-xs text-muted">
+                      Recovered photo — downtown sector, day 3 of the collapse
+                    </p>
+                  </div>
+                  <div>
+                    <div className="overflow-hidden rounded-xl border border-border">
+                      <Image
+                        src="/story-deadbody-2.jpg"
+                        alt="A dead soldier near a burning jeepney in an abandoned Philippine city"
+                        width={1376}
+                        height={768}
+                        className="w-full object-cover"
+                      />
+                    </div>
+                    <p className="mt-2 font-mono text-xs text-muted">
+                      Recovered photo — evacuation route, day 1
+                    </p>
+                  </div>
+                </div>
               </div>
 
               <div className="lg:col-span-3">
