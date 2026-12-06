@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { AosInit } from "@/components/aos-init";
 import { PageTransition } from "@/components/page-transition";
@@ -51,12 +52,14 @@ const vitals = [
   {
     title: "Health",
     value: "100",
+    img: "/equipment/firstaid.png",
     detail:
       "You start at full HP. Health only comes back through First Aid (+45) or an active Energy Drink boost. Hit zero and the run ends.",
   },
   {
     title: "Armor Vest",
     value: "100",
+    img: "/equipment/armorvest.png",
     detail:
       "Absorbs 70% of body-shot damage before it touches your HP. Buy a vest from the Supply Machine for $250 or loot one from houses.",
   },
@@ -65,10 +68,12 @@ const vitals = [
     value: "100",
     detail:
       "Same 70% absorption, but for headshots. Zombies and rival survivors both hit harder up top — a $220 helmet is cheap insurance.",
+    img: "/equipment/helmet.png",
   },
   {
     title: "Boost",
     value: "100",
+    img: "/equipment/energydrink.png",
     detail:
       "Filled by Energy Drinks. Burns at 2/sec, regenerates health the whole time it's active, and makes you 15% faster.",
   },
@@ -80,6 +85,7 @@ const weapons = [
     spec: "9MM · SEMI-AUTO · 32 MAG",
     damage: "28",
     price: "$200",
+    img: { src: "/equipment/servicepistol.png", w: 512, h: 256 },
     note: "Reliable sidearm. Fastest reload in the game (1.35s).",
   },
   {
@@ -87,6 +93,7 @@ const weapons = [
     spec: "7.62MM · BOLT ACTION · 32 MAG",
     damage: "74",
     price: "$350",
+    img: { src: "/equipment/boltactionrifle.png", w: 512, h: 160 },
     note: "Highest single-shot damage. One headshot drops most early-round zombies.",
   },
   {
@@ -94,6 +101,7 @@ const weapons = [
     spec: "12GA · 6-PELLET · 2 SHELLS",
     damage: "26×6",
     price: "$650",
+    img: { src: "/equipment/doublebarrel.png", w: 512, h: 224 },
     note: "156 damage point-blank. Two shells, make them count.",
   },
   {
@@ -101,6 +109,7 @@ const weapons = [
     spec: "5.56MM · FULL-AUTO · 32 MAG",
     damage: "36",
     price: "$950",
+    img: { src: "/equipment/hk416.png", w: 512, h: 224 },
     note: "True full-auto — hold LMB and hose the horde.",
   },
   {
@@ -108,6 +117,7 @@ const weapons = [
     spec: "7.62MM · HEAVY AUTO · 32 MAG",
     damage: "46",
     price: "$1,200",
+    img: { src: "/equipment/scar.png", w: 512, h: 224 },
     note: "Heavier hitting full-auto. The mid-round workhorse.",
   },
   {
@@ -115,6 +125,7 @@ const weapons = [
     spec: "5.56MM · RAPID AUTO · 32 MAG",
     damage: "42",
     price: "$1,500",
+    img: { src: "/equipment/hk416_titanium.png", w: 512, h: 224 },
     note: "Fastest fire rate in the shop. Top-tier endgame gun.",
   },
 ];
@@ -126,6 +137,7 @@ const consumables = [
     max: "5",
     effect: "+45 HP instantly after a 2.2s channel",
     price: "$180",
+    img: "/equipment/firstaid.png",
     color: "text-emerald-400",
     detail:
       "Your panic button. Loot it from houses or buy it. Using it while a drink is channeling cancels the drink.",
@@ -136,6 +148,7 @@ const consumables = [
     max: "5",
     effect: "+40 Boost — health regen + 15% speed",
     price: "$100",
+    img: "/equipment/energydrink.png",
     color: "text-ember",
     detail:
       "Every house guarantees one drink in its loot table. Boost caps at 100 and drains at 2/sec — regen is 3.5 HP/s, or 5.5 HP/s while Boost stays above 60.",
@@ -146,6 +159,7 @@ const consumables = [
     max: "5",
     effect: "Explosive — hold LMB to see the arc, release to throw",
     price: "$150",
+    img: "/equipment/grenade.png",
     color: "text-blood",
     detail:
       "Press RMB while holding to safely cancel the throw without wasting the grenade. 0.85s cooldown between throws.",
@@ -357,9 +371,20 @@ export default function DocsPage() {
               {vitals.map((v, i) => (
                 <div key={v.title} data-aos="fade-up" data-aos-delay={i * 80}>
                   <div className="card card-plain h-full rounded-xl border border-border bg-surface p-6">
-                    <p className="font-mono text-2xl font-bold text-ember">
-                      {v.value}
-                    </p>
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="font-mono text-2xl font-bold text-ember">
+                        {v.value}
+                      </p>
+                      {v.img && (
+                        <Image
+                          src={v.img}
+                          alt={v.title}
+                          width={256}
+                          height={256}
+                          className="h-14 w-14 object-contain"
+                        />
+                      )}
+                    </div>
                     <h3 className="mt-1 font-semibold">{v.title}</h3>
                     <p className="mt-2 text-sm leading-6 text-muted">
                       {v.detail}
@@ -400,46 +425,45 @@ export default function DocsPage() {
               </p>
             </div>
 
-            <div className="mt-10 overflow-x-auto rounded-xl border border-border" data-aos="fade-up">
-              <table className="w-full min-w-[640px] text-left text-sm">
-                <thead>
-                  <tr className="border-b border-border bg-surface">
-                    <th className="px-4 py-3 font-mono text-xs tracking-widest text-ember uppercase">
-                      Weapon
-                    </th>
-                    <th className="px-4 py-3 font-mono text-xs tracking-widest text-ember uppercase">
-                      Spec
-                    </th>
-                    <th className="px-4 py-3 font-mono text-xs tracking-widest text-ember uppercase">
-                      DMG
-                    </th>
-                    <th className="px-4 py-3 font-mono text-xs tracking-widest text-ember uppercase">
-                      Price
-                    </th>
-                    <th className="px-4 py-3 font-mono text-xs tracking-widest text-ember uppercase">
-                      Notes
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {weapons.map((w) => (
-                    <tr
-                      key={w.name}
-                      className="border-b border-border/60 last:border-0"
-                    >
-                      <td className="px-4 py-3 font-semibold">{w.name}</td>
-                      <td className="px-4 py-3 font-mono text-xs text-muted">
-                        {w.spec}
-                      </td>
-                      <td className="px-4 py-3 font-mono text-ember">
-                        {w.damage}
-                      </td>
-                      <td className="px-4 py-3 font-mono">{w.price}</td>
-                      <td className="px-4 py-3 text-muted">{w.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+              {weapons.map((w, i) => (
+                <div key={w.name} data-aos="fade-up" data-aos-delay={i * 60}>
+                  <div className="card card-plain group h-full overflow-hidden rounded-xl border border-border bg-surface">
+                    <div className="grid-bg flex h-36 items-center justify-center border-b border-border/60 bg-surface-2/60 p-4">
+                      <Image
+                        src={w.img.src}
+                        alt={w.name}
+                        width={w.img.w}
+                        height={w.img.h}
+                        className="max-h-full w-auto object-contain drop-shadow-[0_10px_20px_rgb(0_0_0/0.45)] transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-5">
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <h3 className="font-semibold">{w.name}</h3>
+                          <p className="mt-0.5 font-mono text-xs text-muted">
+                            {w.spec}
+                          </p>
+                        </div>
+                        <div className="shrink-0 text-right">
+                          <p className="font-mono text-sm font-bold text-ember">
+                            {w.damage}
+                          </p>
+                          <p className="font-mono text-xs text-muted">DMG</p>
+                        </div>
+                      </div>
+                      <p className="mt-3 text-sm leading-6 text-muted">
+                        {w.note}
+                      </p>
+                      <p className="mt-3 font-mono text-xs">
+                        <span className="text-muted">Supply Machine · </span>
+                        <span className="font-bold text-ember">{w.price}</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
 
             <p className="mt-4 font-mono text-xs text-muted" data-aos="fade-up">
@@ -476,6 +500,15 @@ export default function DocsPage() {
                       <span className="font-mono text-xs text-muted">
                         max {c.max} · {c.price}
                       </span>
+                    </div>
+                    <div className="grid-bg mt-4 flex h-24 items-center justify-center rounded-lg border border-border/60 bg-surface-2/60">
+                      <Image
+                        src={c.img}
+                        alt={c.name}
+                        width={256}
+                        height={256}
+                        className="h-20 w-20 object-contain drop-shadow-[0_8px_16px_rgb(0_0_0/0.4)]"
+                      />
                     </div>
                     <h3 className="mt-3 font-semibold">{c.name}</h3>
                     <p className="mt-1 font-mono text-xs text-ember">
