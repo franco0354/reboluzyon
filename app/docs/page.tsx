@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AosInit } from "@/components/aos-init";
+import { EquipmentCard } from "@/components/equipment-card";
 import { PageTransition } from "@/components/page-transition";
 import { SiteNav } from "@/components/site-nav";
 import { SmoothScroll } from "@/components/smooth-scroll";
@@ -53,6 +54,7 @@ const vitals = [
     title: "Health",
     value: "100",
     img: "/equipment/firstaid.png",
+    model: "/models/firstaid.glb",
     detail:
       "You start at full HP. Health only comes back through First Aid (+45) or an active Energy Drink boost. Hit zero and the run ends.",
   },
@@ -60,6 +62,7 @@ const vitals = [
     title: "Armor Vest",
     value: "100",
     img: "/equipment/armorvest.png",
+    model: "/models/armorvest.glb",
     detail:
       "Absorbs 70% of body-shot damage before it touches your HP. Buy a vest from the Supply Machine for $250 or loot one from houses.",
   },
@@ -69,11 +72,13 @@ const vitals = [
     detail:
       "Same 70% absorption, but for headshots. Zombies and rival survivors both hit harder up top — a $220 helmet is cheap insurance.",
     img: "/equipment/helmet.png",
+    model: "/models/helmet.glb",
   },
   {
     title: "Boost",
     value: "100",
     img: "/equipment/energydrink.png",
+    model: "/models/energydrink.glb",
     detail:
       "Filled by Energy Drinks. Burns at 2/sec, regenerates health the whole time it's active, and makes you 15% faster.",
   },
@@ -86,6 +91,7 @@ const weapons = [
     damage: "28",
     price: "$200",
     img: { src: "/equipment/servicepistol.png", w: 512, h: 256 },
+    model: "/models/servicepistol.glb",
     note: "Reliable sidearm. Fastest reload in the game (1.35s).",
   },
   {
@@ -94,6 +100,7 @@ const weapons = [
     damage: "74",
     price: "$350",
     img: { src: "/equipment/boltactionrifle.png", w: 512, h: 160 },
+    model: "/models/boltactionrifle.glb",
     note: "Highest single-shot damage. One headshot drops most early-round zombies.",
   },
   {
@@ -102,6 +109,7 @@ const weapons = [
     damage: "26×6",
     price: "$650",
     img: { src: "/equipment/doublebarrel.png", w: 512, h: 224 },
+    model: "/models/doublebarrel.glb",
     note: "156 damage point-blank. Two shells, make them count.",
   },
   {
@@ -110,6 +118,7 @@ const weapons = [
     damage: "36",
     price: "$950",
     img: { src: "/equipment/hk416.png", w: 512, h: 224 },
+    model: "/models/hk416.glb",
     note: "True full-auto — hold LMB and hose the horde.",
   },
   {
@@ -118,6 +127,7 @@ const weapons = [
     damage: "46",
     price: "$1,200",
     img: { src: "/equipment/scar.png", w: 512, h: 224 },
+    model: "/models/scar.glb",
     note: "Heavier hitting full-auto. The mid-round workhorse.",
   },
   {
@@ -126,6 +136,7 @@ const weapons = [
     damage: "42",
     price: "$1,500",
     img: { src: "/equipment/hk416_titanium.png", w: 512, h: 224 },
+    model: "/models/hk416_titanium.glb",
     note: "Fastest fire rate in the shop. Top-tier endgame gun.",
   },
 ];
@@ -138,6 +149,7 @@ const consumables = [
     effect: "+45 HP instantly after a 2.2s channel",
     price: "$180",
     img: "/equipment/firstaid.png",
+    model: "/models/firstaid.glb",
     color: "text-emerald-400",
     detail:
       "Your panic button. Loot it from houses or buy it. Using it while a drink is channeling cancels the drink.",
@@ -149,6 +161,7 @@ const consumables = [
     effect: "+40 Boost — health regen + 15% speed",
     price: "$100",
     img: "/equipment/energydrink.png",
+    model: "/models/energydrink.glb",
     color: "text-ember",
     detail:
       "Every house guarantees one drink in its loot table. Boost caps at 100 and drains at 2/sec — regen is 3.5 HP/s, or 5.5 HP/s while Boost stays above 60.",
@@ -160,6 +173,7 @@ const consumables = [
     effect: "Explosive — hold LMB to see the arc, release to throw",
     price: "$150",
     img: "/equipment/grenade.png",
+    model: "/models/grenade.glb",
     color: "text-blood",
     detail:
       "Press RMB while holding to safely cancel the throw without wasting the grenade. 0.85s cooldown between throws.",
@@ -370,6 +384,7 @@ export default function DocsPage() {
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {vitals.map((v, i) => (
                 <div key={v.title} data-aos="fade-up" data-aos-delay={i * 80}>
+                  <EquipmentCard model={v.model} name={v.title}>
                   <div className="card card-plain h-full rounded-xl border border-border bg-surface p-6">
                     <div className="flex items-start justify-between gap-3">
                       <p className="font-mono text-2xl font-bold text-ember">
@@ -390,6 +405,7 @@ export default function DocsPage() {
                       {v.detail}
                     </p>
                   </div>
+                  </EquipmentCard>
                 </div>
               ))}
             </div>
@@ -428,6 +444,7 @@ export default function DocsPage() {
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
               {weapons.map((w, i) => (
                 <div key={w.name} data-aos="fade-up" data-aos-delay={i * 60}>
+                  <EquipmentCard model={w.model} name={w.name}>
                   <div className="card card-plain group h-full overflow-hidden rounded-xl border border-border bg-surface">
                     <div className="grid-bg flex h-36 items-center justify-center border-b border-border/60 bg-surface-2/60 p-4">
                       <Image
@@ -462,6 +479,7 @@ export default function DocsPage() {
                       </p>
                     </div>
                   </div>
+                  </EquipmentCard>
                 </div>
               ))}
             </div>
@@ -492,6 +510,7 @@ export default function DocsPage() {
             <div className="mt-10 grid gap-4 md:grid-cols-3 lg:gap-6">
               {consumables.map((c, i) => (
                 <div key={c.name} data-aos="fade-up" data-aos-delay={i * 100}>
+                  <EquipmentCard model={c.model} name={c.name}>
                   <div className="card card-plain h-full rounded-xl border border-border bg-surface p-6">
                     <div className="flex items-center justify-between">
                       <kbd className={`rounded border border-border bg-surface-2 px-2 py-0.5 font-mono text-xs ${c.color}`}>
@@ -518,6 +537,7 @@ export default function DocsPage() {
                       {c.detail}
                     </p>
                   </div>
+                  </EquipmentCard>
                 </div>
               ))}
             </div>
