@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AosInit } from "@/components/aos-init";
 import { EquipmentCard } from "@/components/equipment-card";
 import { PageTransition } from "@/components/page-transition";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { SmoothScroll } from "@/components/smooth-scroll";
 
@@ -815,16 +816,7 @@ export default function DocsPage() {
         </div>
       </main>
 
-      <footer className="border-t border-border/60 bg-surface/60">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-muted sm:flex-row sm:px-6">
-          <p className="font-mono text-xs tracking-widest uppercase">
-            Rebolu<span className="text-ember">Zyon</span>
-          </p>
-          <p className="text-xs">
-            Survive the fall. Outlast the living.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
       </PageTransition>
     </>
   );

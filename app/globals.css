@@ -161,6 +161,34 @@ body {
 }
 
 /* ============================================================
+   <details> accordions — slide + fade open/close.
+   ::details-content + interpolate-size lets block-size animate
+   between 0 and auto; content-visibility with allow-discrete
+   keeps the closing animation visible. Unsupported browsers
+   fall back to instant open/close.
+   ============================================================ */
+:root {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  block-size: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    block-size 400ms ease-in-out,
+    opacity 300ms ease-in,
+    content-visibility 400ms;
+  transition-behavior: allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+  transition-timing-function: ease-out, ease-in, ease-out;
+}
+
+/* ============================================================
    Route view transitions — directional slide between pages.
    Triggered by <Link transitionTypes={['nav-forward'|'nav-back']}>
    ============================================================ */
@@ -235,5 +263,8 @@ body {
   ::view-transition-group(*) {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
+  }
+  details::details-content {
+    transition: none;
   }
 }
