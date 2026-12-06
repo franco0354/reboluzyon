@@ -106,13 +106,65 @@ const tech = [
   "Object Pooling",
 ];
 
-const requirements = [
-  { label: "OS", value: "Windows 10 64-bit (21H2+)" },
-  { label: "CPU", value: "Intel Core i5-8400 / Ryzen 5 2600" },
-  { label: "RAM", value: "8 GB" },
-  { label: "GPU", value: "GTX 1060 6GB / RX 580" },
-  { label: "DirectX", value: "Version 12" },
-  { label: "Storage", value: "5 GB free space" },
+const systemRequirements = [
+  {
+    platform: "PC / Desktop",
+    tiers: [
+      {
+        name: "Minimum",
+        note: "1080p · Low settings",
+        specs: [
+          { label: "OS", value: "Windows 10 64-bit (21H2+)" },
+          { label: "CPU", value: "Intel Core i5-8400 / Ryzen 5 2600" },
+          { label: "RAM", value: "8 GB" },
+          { label: "GPU", value: "GTX 1060 6GB / RX 580" },
+          { label: "DirectX", value: "Version 12" },
+          { label: "Storage", value: "5 GB free space" },
+        ],
+      },
+      {
+        name: "Recommended",
+        note: "1080p · High settings",
+        specs: [
+          { label: "OS", value: "Windows 11 64-bit" },
+          { label: "CPU", value: "Intel Core i5-11400 / Ryzen 5 5600" },
+          { label: "RAM", value: "16 GB" },
+          { label: "GPU", value: "RTX 2060 / RX 6600" },
+          { label: "DirectX", value: "Version 12" },
+          { label: "Storage", value: "5 GB SSD" },
+        ],
+      },
+    ],
+  },
+  {
+    platform: "Laptop",
+    tiers: [
+      {
+        name: "Minimum",
+        note: "1080p · Low settings",
+        specs: [
+          { label: "OS", value: "Windows 10 64-bit (21H2+)" },
+          { label: "CPU", value: "Intel Core i5-10300H / Ryzen 5 4600H" },
+          { label: "RAM", value: "8 GB (dual-channel)" },
+          { label: "GPU", value: "GTX 1650 Laptop / RX 5500M" },
+          { label: "DirectX", value: "Version 12" },
+          { label: "Storage", value: "5 GB free space" },
+        ],
+      },
+      {
+        name: "Recommended",
+        note: "1080p · High settings",
+        specs: [
+          { label: "OS", value: "Windows 11 64-bit" },
+          { label: "CPU", value: "Intel Core i5-12500H / Ryzen 5 6600H" },
+          { label: "RAM", value: "16 GB (dual-channel)" },
+          { label: "GPU", value: "RTX 3050 Laptop / RTX 4050 Laptop" },
+          { label: "DirectX", value: "Version 12" },
+          { label: "Storage", value: "5 GB SSD" },
+        ],
+      },
+    ],
+  },
 ];
 
 const inDevelopment = [
@@ -680,26 +732,64 @@ export default function Home() {
             </div>
           </div>
 
-          <div
-            className="mx-auto mt-12 max-w-3xl rounded-xl border border-border bg-surface p-6"
-            data-aos="fade-up"
-          >
-            <p className="font-mono text-xs tracking-widest text-ember uppercase">
-              {"// Minimum Requirements"}
+          <div className="mx-auto mt-12 max-w-4xl" data-aos="fade-up">
+            <p className="text-center font-mono text-xs tracking-widest text-ember uppercase">
+              {"// System Requirements"}
             </p>
-            <dl className="mt-5 grid gap-x-8 sm:grid-cols-2">
-              {requirements.map((r) => (
+            <div className="mt-5 grid gap-4 md:grid-cols-2 lg:gap-6">
+              {systemRequirements.map((platform) => (
                 <div
-                  key={r.label}
-                  className="flex items-baseline justify-between gap-4 border-b border-border/60 py-3"
+                  key={platform.platform}
+                  className="rounded-xl border border-border bg-surface p-6"
                 >
-                  <dt className="font-mono text-xs tracking-widest text-muted uppercase">
-                    {r.label}
-                  </dt>
-                  <dd className="text-right text-sm font-semibold">{r.value}</dd>
+                  <h3 className="font-mono text-sm font-bold tracking-widest uppercase">
+                    {platform.platform}
+                  </h3>
+                  {platform.tiers.map((tier, ti) => (
+                    <div
+                      key={tier.name}
+                      className={ti > 0 ? "mt-6 border-t border-border/60 pt-5" : "mt-4"}
+                    >
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-widest uppercase ${
+                            tier.name === "Recommended"
+                              ? "bg-ember/15 text-ember border border-ember/40"
+                              : "border border-border text-muted"
+                          }`}
+                        >
+                          {tier.name}
+                        </span>
+                        <span className="font-mono text-[10px] text-muted">
+                          {tier.note}
+                        </span>
+                      </div>
+                      <dl className="mt-3">
+                        {tier.specs.map((r) => (
+                          <div
+                            key={r.label}
+                            className="flex items-baseline justify-between gap-4 border-b border-border/60 py-2"
+                          >
+                            <dt className="font-mono text-[10px] tracking-widest text-muted uppercase">
+                              {r.label}
+                            </dt>
+                            <dd className="text-right text-sm font-semibold">
+                              {r.value}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  ))}
                 </div>
               ))}
-            </dl>
+            </div>
+            <p className="mt-4 text-center text-xs text-muted">
+              Integrated graphics (Intel Iris Xe / Radeon Vega) can run the game
+              on Low — the zombie AI is object-pooled and throttled, so the GPU
+              is usually the bottleneck. Plug in your laptop for full GPU
+              clocks.
+            </p>
           </div>
 
           <p className="mt-8 text-center text-xs text-muted">
