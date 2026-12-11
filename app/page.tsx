@@ -91,6 +91,45 @@ const survivors = [
   },
 ];
 
+const mutants = [
+  {
+    name: "Mutant Brute",
+    tier: "Heavy Boss",
+    hp: "480 HP",
+    dmg: "32 DMG",
+    image: "/enemies/mutant-brute.png",
+    description:
+      "Bloated, relentless, and built like a wrecking ball. Shrugs off small-arms fire and closes the gap with ground-shaking stomps.",
+  },
+  {
+    name: "Mutant Tank",
+    tier: "Toxic Boss",
+    hp: "500 HP",
+    dmg: "34 DMG",
+    image: "/enemies/mutant-tank.png",
+    description:
+      "Rotting bile and reinforced hide. Takes a full mag to slow down — aim for the head or bring a sniper.",
+  },
+  {
+    name: "Mutant Crusher",
+    tier: "Crimson Boss",
+    hp: "520 HP",
+    dmg: "35 DMG",
+    image: "/enemies/mutant-crusher.png",
+    description:
+      "Veins glowing with unstable outbreak energy. Longer reach and brutal overhead smashes that punish anyone caught cornered.",
+  },
+  {
+    name: "Apex Mutant",
+    tier: "Apex Boss",
+    hp: "560 HP",
+    dmg: "38 DMG",
+    image: "/enemies/mutant-apex.png",
+    description:
+      "The worst thing to crawl out of the lab. Pale, towering, and jaw-split — highest health, hardest hit, biggest bounty.",
+  },
+];
+
 const stats = [
   { value: "Unity 6", label: "Game Engine" },
   { value: "20", label: "Zombie Spawn Points" },
@@ -536,6 +575,62 @@ export default function Home() {
                     <h3 className="mt-1.5 text-lg font-semibold">{s.name}</h3>
                     <p className="mt-2 text-sm leading-6 text-muted">
                       {s.description}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Mutants */}
+        <section id="mutants" className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-28">
+          <div className="max-w-2xl" data-aos="fade-up">
+            <p className="font-mono text-xs tracking-widest text-blood uppercase">
+              {"// Mutants"}
+            </p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+              Meet the mutant bosses
+            </h2>
+            <p className="mt-4 text-muted">
+              Regular infected are just the warmup. Starting Round 2, four
+              towering mutant strains stalk the open streets — each with a
+              massive health pool, heavy smash attacks, and a huge cash bounty.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {mutants.map((m, i) => (
+              <article
+                key={m.name}
+                data-aos="fade-up"
+                data-aos-delay={i * 80}
+              >
+                <div className="card card-zoom h-full overflow-hidden rounded-xl border border-blood/30 bg-surface">
+                  <div className="relative overflow-hidden">
+                    <Image
+                      src={m.image}
+                      alt={`${m.name} render`}
+                      width={512}
+                      height={512}
+                      className="zoom-img aspect-square w-full object-cover"
+                    />
+                    <div className="absolute bottom-2.5 left-2.5 flex gap-1.5">
+                      <span className="rounded border border-blood/50 bg-black/75 px-2 py-0.5 font-mono text-[11px] font-bold text-blood backdrop-blur-sm">
+                        {m.hp}
+                      </span>
+                      <span className="rounded border border-ember/40 bg-black/75 px-2 py-0.5 font-mono text-[11px] font-bold text-ember backdrop-blur-sm">
+                        {m.dmg}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-5">
+                    <p className="font-mono text-xs tracking-widest text-blood uppercase">
+                      {m.tier}
+                    </p>
+                    <h3 className="mt-1.5 text-lg font-semibold">{m.name}</h3>
+                    <p className="mt-2 text-sm leading-6 text-muted">
+                      {m.description}
                     </p>
                   </div>
                 </div>

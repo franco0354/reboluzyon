@@ -21,6 +21,7 @@ const sectionIds = [
   "modes",
   "features",
   "survivors",
+  "mutants",
   "world",
   "tech",
   "roadmap",

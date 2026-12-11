@@ -18,9 +18,12 @@ const toc = [
   { href: "#controls", label: "Controls" },
   { href: "#vitals", label: "Health, Armor & Helmet" },
   { href: "#weapons", label: "Weapons" },
+  { href: "#scopes", label: "Scopes" },
+  { href: "#backpacks", label: "Backpacks" },
   { href: "#consumables", label: "Consumables" },
   { href: "#economy", label: "Cash & Supply Machine" },
   { href: "#rounds", label: "Zombie Rounds" },
+  { href: "#mutants", label: "Mutants" },
   { href: "#battleroyale", label: "Battle Royale" },
 ];
 
@@ -39,11 +42,13 @@ const controlsCombat = [
   { key: "1", action: "Unarmed" },
   { key: "2", action: "Gun — Slot 1" },
   { key: "3", action: "Gun — Slot 2" },
+  { key: "T", action: "Cycle scope (2X / 4X / 6X / 8X) on rifles, SMGs & Sniper 2" },
   { key: "G / 6", action: "Equip grenade — hold LMB to aim, release to throw" },
 ];
 
 const controlsWorld = [
-  { key: "F", action: "Loot item (glowing pickups, ~3m range)" },
+  { key: "F", action: "Loot item, scope, bag, or gun (glowing pickups, ~3m range)" },
+  { key: "B", action: "Open / close Backpack & Inventory (drag scopes, use or drop items)" },
   { key: "E", action: "Open / close Supply Machine shop" },
   { key: "ESC", action: "Close shop" },
   { key: "4", action: "Use First Aid (+45 HP, 2.2s)" },
@@ -85,61 +90,179 @@ const vitals = [
   },
 ];
 
-const weapons = [
+const weaponClasses = [
   {
-    name: "SERVICE PISTOL",
-    spec: "9MM · SEMI-AUTO · 32 MAG",
+    name: "ASSAULT RIFLE",
+    caliber: "5.56 MM",
+    mode: "FULL-AUTO",
+    damage: "32",
+    mag: "30",
+    rpm: "600",
+    reload: "1.8s",
+    range: "110m",
+    scope: "2X–8X",
+    note: "The all-rounder. Accurate full-auto with long reach — the gun you want for most fights.",
+    variants: ["assault1", "assault2", "assault3", "assault4"],
+  },
+  {
+    name: "SMG",
+    caliber: ".45 ACP",
+    mode: "FULL-AUTO",
+    damage: "24",
+    mag: "32",
+    rpm: "750",
+    reload: "1.6s",
+    range: "65m",
+    scope: "2X–8X",
+    note: "Fastest fire rate in the game. Hold LMB and melt anything inside a room.",
+    variants: ["smg1", "smg2"],
+  },
+  {
+    name: "SHOTGUN",
+    caliber: "12 GA",
+    mode: "6 PELLETS",
+    damage: "18×6",
+    mag: "8",
+    rpm: "92",
+    reload: "2.0s",
+    range: "35m",
+    scope: "None",
+    note: "108 damage point-blank if every pellet lands. Brutal in doorways, useless at range.",
+    variants: ["shotgun1", "shotgun2"],
+  },
+  {
+    name: "SNIPER RIFLE",
+    caliber: ".308 WIN",
+    mode: "BOLT-ACTION",
+    damage: "95",
+    mag: "5",
+    rpm: "67",
+    reload: "2.3s",
+    range: "180m",
+    scope: "8X built-in / 2X–8X",
+    note: "Highest damage per shot. Sniper Rifle 1 ships with a fixed 8X scope; Sniper Rifle 2 takes any scope you find.",
+    variants: ["sniper1", "sniper2"],
+  },
+  {
+    name: "PISTOL",
+    caliber: "9 MM",
+    mode: "SEMI-AUTO",
     damage: "28",
-    price: "$200",
-    img: { src: "/equipment/servicepistol.png", w: 512, h: 256 },
-    model: "/models/servicepistol.glb",
-    note: "Reliable sidearm. Fastest reload in the game (1.35s).",
+    mag: "15",
+    rpm: "300",
+    reload: "1.4s",
+    range: "70m",
+    scope: "None",
+    note: "Quick-handling sidearm with the fastest reload. Better than fists — barely.",
+    variants: ["pistol1", "pistol2", "pistol3", "pistol4"],
+  },
+];
+
+const weaponLabel = (id: string) => {
+  const m = id.match(/^(assault|smg|shotgun|sniper|pistol)(\d+)$/);
+  if (!m) return id;
+  const names: Record<string, string> = {
+    assault: "Assault Rifle",
+    smg: "SMG",
+    shotgun: "Shotgun",
+    sniper: "Sniper Rifle",
+    pistol: "Pistol",
+  };
+  return `${names[m[1]]} ${m[2]}`;
+};
+
+const ammoTypes = [
+  { name: "5.56 Rifle Ammo", guns: "Assault Rifles", pickup: "+32" },
+  { name: ".45 SMG Ammo", guns: "SMGs", pickup: "+32" },
+  { name: "12 GA Shells", guns: "Shotguns", pickup: "+10" },
+  { name: ".308 Sniper Ammo", guns: "Sniper Rifles", pickup: "+16" },
+  { name: "9MM Pistol Ammo", guns: "Pistols", pickup: "+32" },
+];
+
+const scopes = [
+  {
+    name: "2X RED DOT / HOLO",
+    zoom: "2X",
+    fov: "34°",
+    sens: "0.60×",
+    weight: "5",
+    reticle: "Red Dot + Holo",
+    img: "/equipment/scope_2x.png",
+    model: "/models/scope_2x.glb",
+    note: "Boxy holographic housing with a glowing red center dot and fine cross-ticks. Built for fast target acquisition in close-to-mid fights.",
   },
   {
-    name: "BOLT RIFLE",
-    spec: "7.62MM · BOLT ACTION · 32 MAG",
-    damage: "74",
-    price: "$350",
-    img: { src: "/equipment/boltactionrifle.png", w: 512, h: 160 },
-    model: "/models/boltactionrifle.glb",
-    note: "Highest single-shot damage. One headshot drops most early-round zombies.",
+    name: "4X PRISM SCOPE",
+    zoom: "4X",
+    fov: "20°",
+    sens: "0.40×",
+    weight: "5",
+    reticle: "Mil-Dot + Red Dot",
+    img: "/equipment/scope_4x.png",
+    model: "/models/scope_4x.glb",
+    note: "Mid-range circular tactical optic with rangefinder mil-dot ticks and an illuminated red center dot. Ideal on Assault Rifles.",
   },
   {
-    name: "DOUBLE-BARREL",
-    spec: "12GA · 6-PELLET · 2 SHELLS",
-    damage: "26×6",
-    price: "$650",
-    img: { src: "/equipment/doublebarrel.png", w: 512, h: 224 },
-    model: "/models/doublebarrel.glb",
-    note: "156 damage point-blank. Two shells, make them count.",
+    name: "6X TACTICAL SCOPE",
+    zoom: "6X",
+    fov: "14°",
+    sens: "0.30×",
+    weight: "5",
+    reticle: "Mil-Dot + Red Dot",
+    img: "/equipment/scope_6x.png",
+    model: "/models/scope_6x.glb",
+    note: "High-magnification street optic. Tight zoom for landing headshots on Mutants and rival survivors down long avenues.",
   },
   {
-    name: "HK416",
-    spec: "5.56MM · FULL-AUTO · 32 MAG",
-    damage: "36",
-    price: "$950",
-    img: { src: "/equipment/hk416.png", w: 512, h: 224 },
-    model: "/models/hk416.glb",
-    note: "True full-auto — hold LMB and hose the horde.",
+    name: "8X SNIPER SCOPE",
+    zoom: "8X",
+    fov: "10°",
+    sens: "0.22×",
+    weight: "5",
+    reticle: "Mil-Dot + Red Dot",
+    img: "/equipment/scope_8x.png",
+    model: "/models/scope_8x.glb",
+    note: "Maximum zoom in the game. Comes built-in on Sniper Rifle 1, or loot and mount it on Assault Rifles, SMGs, and Sniper Rifle 2.",
+  },
+];
+
+const backpacks = [
+  {
+    level: "LEVEL 1",
+    name: "CANVAS BACKPACK",
+    capacity: "100",
+    multiplier: "2.5× pockets",
+    img: "/equipment/bag_l1.png",
+    model: "/models/bag_l1.glb",
+    note: "Compact camo daypack. Doubles your starting pocket space right away so you can haul extra mags and meds.",
   },
   {
-    name: "FN SCAR-H",
-    spec: "7.62MM · HEAVY AUTO · 32 MAG",
-    damage: "46",
-    price: "$1,200",
-    img: { src: "/equipment/scar.png", w: 512, h: 224 },
-    model: "/models/scar.glb",
-    note: "Heavier hitting full-auto. The mid-round workhorse.",
+    level: "LEVEL 2",
+    name: "TACTICAL PACK",
+    capacity: "180",
+    multiplier: "4.5× pockets",
+    img: "/equipment/bag_l2.png",
+    model: "/models/bag_l2.glb",
+    note: "Reinforced nylon pack with dual front MOLLE pouches. Plenty of room for spare scopes, drinks, and multiple ammo calibers.",
   },
   {
-    name: "HK416 TITANIUM",
-    spec: "5.56MM · RAPID AUTO · 32 MAG",
-    damage: "42",
-    price: "$1,500",
-    img: { src: "/equipment/hk416_titanium.png", w: 512, h: 224 },
-    model: "/models/hk416_titanium.glb",
-    note: "Fastest fire rate in the shop. Top-tier endgame gun.",
+    level: "LEVEL 3",
+    name: "MILITARY RUCKSACK",
+    capacity: "300",
+    multiplier: "7.5× pockets",
+    img: "/equipment/bag_l3.png",
+    model: "/models/bag_l3.glb",
+    note: "Top-tier heavy rucksack with side pouches and bedroll. Lets you hoard grenades, sniper rounds, and healing for late rounds.",
   },
+];
+
+const itemWeights = [
+  { item: "Small Ammo (5.56 / 9MM / .45 ACP)", weight: "0.5 / round" },
+  { item: "Heavy Ammo (12 GA / .308 WIN)", weight: "1.0 / round" },
+  { item: "Energy Drink", weight: "4" },
+  { item: "Stored Scope (2X / 4X / 6X / 8X)", weight: "5" },
+  { item: "First Aid / Bandage", weight: "6" },
+  { item: "M67 Frag Grenade", weight: "8" },
 ];
 
 const consumables = [
@@ -182,14 +305,6 @@ const consumables = [
 ];
 
 const shopPrices = [
-  { item: "Service Pistol", price: "$200" },
-  { item: "Bolt Rifle", price: "$350" },
-  { item: "Double-Barrel", price: "$650" },
-  { item: "HK416", price: "$950" },
-  { item: "FN SCAR-H", price: "$1,200" },
-  { item: "HK416 Titanium", price: "$1,500" },
-  { item: "Ammo — Slot 1 gun", price: "$120" },
-  { item: "Ammo — Slot 2 gun", price: "$100" },
   { item: "First Aid Box", price: "$180" },
   { item: "Energy Drink", price: "$100" },
   { item: "Frag Grenade", price: "$150" },
@@ -221,6 +336,49 @@ const mutants = [
   { stat: "Health", value: "×4.2 a normal zombie" },
   { stat: "Damage", value: "×2.1 a normal zombie" },
   { stat: "Kill reward", value: "$480 +$30/round (+$120 headshot)" },
+];
+
+const mutantRoster = [
+  {
+    name: "MUTANT BRUTE",
+    tier: "Heavy Boss",
+    hp: "480",
+    dmg: "32",
+    reach: "2.5m",
+    bounty: "$480",
+    img: "/enemies/mutant-brute.png",
+    note: "Bloated frontline tank. Heavy overhead smashes with a 25% headshot chance.",
+  },
+  {
+    name: "MUTANT TANK",
+    tier: "Toxic Boss",
+    hp: "500",
+    dmg: "34",
+    reach: "2.5m",
+    bounty: "$500",
+    img: "/enemies/mutant-tank.png",
+    note: "Bile-soaked brute with a thicker health pool — soak it with headshots or frag grenades.",
+  },
+  {
+    name: "MUTANT CRUSHER",
+    tier: "Crimson Boss",
+    hp: "520",
+    dmg: "35",
+    reach: "2.6m",
+    bounty: "$520",
+    img: "/enemies/mutant-crusher.png",
+    note: "Glowing crimson veins and extended swing reach. Keep moving so it can't corner you.",
+  },
+  {
+    name: "APEX MUTANT",
+    tier: "Apex Boss",
+    hp: "560",
+    dmg: "38",
+    reach: "2.6m",
+    bounty: "$550",
+    img: "/enemies/mutant-apex.png",
+    note: "Tallest and deadliest strain. Highest base HP, hardest hit, and biggest cash payout.",
+  },
 ];
 
 const brRules = [
@@ -436,67 +594,304 @@ export default function DocsPage() {
                 Weapons
               </h2>
               <p className="mt-3 text-muted">
-                You carry a maximum of two guns — Slot [2] and Slot [3]. All
-                six are sold at the Supply Machine, and headshots always deal
-                double damage.
+                14 guns across five classes, all looted from houses around the
+                city. You carry a maximum of two — Slot [2] and Slot [3] — and
+                headshots always hit harder. Guns in the same class share the
+                same stats; pick the one you like the look of.
               </p>
             </div>
 
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-              {weapons.map((w, i) => (
+            <div className="mt-10 space-y-4 lg:space-y-6">
+              {weaponClasses.map((w, i) => (
                 <div key={w.name} data-aos="fade-up" data-aos-delay={i * 60}>
-                  <EquipmentCard model={w.model} name={w.name}>
-                  <div className="card card-plain group h-full overflow-hidden rounded-xl border border-border bg-surface">
-                    <div className="grid-bg flex h-36 items-center justify-center border-b border-border/60 bg-surface-2/60 p-4">
-                      <Image
-                        src={w.img.src}
-                        alt={w.name}
-                        width={w.img.w}
-                        height={w.img.h}
-                        className="max-h-full w-auto object-contain drop-shadow-[0_10px_20px_rgb(0_0_0/0.45)] transition-transform duration-300 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="p-5">
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <h3 className="font-semibold">{w.name}</h3>
-                          <p className="mt-0.5 font-mono text-xs text-muted">
-                            {w.spec}
-                          </p>
+                  <div className="card card-plain overflow-hidden rounded-xl border border-border bg-surface">
+                    <div className="grid gap-0 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                      <div className="border-b border-border/60 p-5 lg:border-r lg:border-b-0">
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <h3 className="font-semibold">{w.name}</h3>
+                            <p className="mt-0.5 font-mono text-xs text-muted">
+                              {w.caliber} · {w.mode} · {w.mag} MAG
+                            </p>
+                          </div>
+                          <div className="shrink-0 text-right">
+                            <p className="font-mono text-sm font-bold text-ember">
+                              {w.damage}
+                            </p>
+                            <p className="font-mono text-xs text-muted">DMG</p>
+                          </div>
                         </div>
-                        <div className="shrink-0 text-right">
-                          <p className="font-mono text-sm font-bold text-ember">
-                            {w.damage}
-                          </p>
-                          <p className="font-mono text-xs text-muted">DMG</p>
-                        </div>
+                        <p className="mt-3 text-sm leading-6 text-muted">
+                          {w.note}
+                        </p>
+                        <dl className="mt-4 grid grid-cols-4 gap-px overflow-hidden rounded-lg border border-border bg-border/60 font-mono text-xs">
+                          {[
+                            { k: "RPM", v: w.rpm },
+                            { k: "RELOAD", v: w.reload },
+                            { k: "RANGE", v: w.range },
+                            { k: "SCOPE", v: w.scope },
+                          ].map((s) => (
+                            <div key={s.k} className="bg-surface-2/60 px-2 py-2">
+                              <dt className="text-[10px] tracking-widest text-muted">
+                                {s.k}
+                              </dt>
+                              <dd className="mt-0.5 font-bold text-foreground">
+                                {s.v}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
                       </div>
-                      <p className="mt-3 text-sm leading-6 text-muted">
-                        {w.note}
-                      </p>
-                      <p className="mt-3 font-mono text-xs">
-                        <span className="text-muted">Supply Machine · </span>
-                        <span className="font-bold text-ember">{w.price}</span>
-                      </p>
+                      <div className="grid-bg grid grid-cols-2 gap-3 bg-surface-2/40 p-4 sm:grid-cols-4">
+                        {w.variants.map((v) => (
+                          <div
+                            key={v}
+                            className="group flex flex-col items-center justify-center rounded-lg border border-border/60 bg-surface/70 p-3"
+                          >
+                            <Image
+                              src={`/weapons/${v}.png`}
+                              alt={weaponLabel(v)}
+                              width={256}
+                              height={128}
+                              className="h-16 w-auto object-contain drop-shadow-[0_8px_16px_rgb(0_0_0/0.45)] transition-transform duration-300 group-hover:scale-110"
+                            />
+                            <p className="mt-2 text-center font-mono text-[11px] text-muted">
+                              {weaponLabel(v)}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <div
+                className="rounded-xl border border-ember/40 bg-ember/5 p-5"
+                data-aos="fade-right"
+              >
+                <p className="font-mono text-xs font-bold tracking-widest text-ember uppercase">
+                  Ammo by caliber
+                </p>
+                <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
+                  {ammoTypes.map((a) => (
+                    <li key={a.name} className="flex justify-between gap-4">
+                      <span>
+                        {a.name}{" "}
+                        <span className="text-xs">· {a.guns}</span>
+                      </span>
+                      <span className="font-mono text-xs text-foreground">
+                        {a.pickup}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div
+                className="rounded-xl border border-border bg-surface p-5"
+                data-aos="fade-left"
+              >
+                <p className="font-mono text-xs font-bold tracking-widest text-ember uppercase">
+                  Picking up guns
+                </p>
+                <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
+                  <li>· Press [F] near a glowing gun to grab it.</li>
+                  <li>· Both slots full? The new gun replaces the one in your hands — the old one drops to the floor.</li>
+                  <li>· Each class uses its own ammo, so a full rifle stash won&apos;t feed your shotgun.</li>
+                  <li>· Found a scope? Press [T] to cycle 2X / 4X / 6X / 8X on rifles, SMGs and Sniper Rifle 2.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* Scopes */}
+          <section id="scopes" className="border-b border-border/60 py-16 sm:py-20">
+            <div className="max-w-2xl" data-aos="fade-up">
+              <p className="font-mono text-xs tracking-widest text-ember uppercase">
+                {"// Section 04"}
+              </p>
+              <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+                Scopes &amp; optics
+              </h2>
+              <p className="mt-3 text-muted">
+                Four attachable 3D optics — from the 2X Red Dot / Holo to the 8X
+                Sniper Scope. Compatible with Assault Rifles, SMGs, and Sniper
+                Rifle 2 (Sniper Rifle 1 has a built-in 8X). Click any optic to
+                inspect it in 3D.
+              </p>
+            </div>
+
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+              {scopes.map((s, i) => (
+                <div key={s.name} data-aos="fade-up" data-aos-delay={i * 70}>
+                  <EquipmentCard model={s.model} name={s.name}>
+                    <div className="card card-plain group h-full overflow-hidden rounded-xl border border-border bg-surface">
+                      <div className="grid-bg relative flex h-40 items-center justify-center border-b border-border/60 bg-surface-2/60 p-4">
+                        <span className="absolute left-3 top-3 rounded border border-ember/40 bg-black/60 px-2 py-0.5 font-mono text-[11px] font-bold text-ember">
+                          {s.zoom}
+                        </span>
+                        <Image
+                          src={s.img}
+                          alt={s.name}
+                          width={512}
+                          height={512}
+                          className="max-h-full w-auto object-contain drop-shadow-[0_10px_20px_rgb(0_0_0/0.45)] transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="p-5">
+                        <h3 className="font-semibold">{s.name}</h3>
+                        <p className="mt-0.5 font-mono text-xs text-ember">
+                          {s.reticle}
+                        </p>
+                        <p className="mt-2.5 text-sm leading-6 text-muted">
+                          {s.note}
+                        </p>
+                        <dl className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-border bg-border/60 font-mono text-xs">
+                          {[
+                            { k: "FOV", v: s.fov },
+                            { k: "SENS", v: s.sens },
+                            { k: "WEIGHT", v: s.weight },
+                          ].map((st) => (
+                            <div
+                              key={st.k}
+                              className="bg-surface-2/60 px-2 py-1.5"
+                            >
+                              <dt className="text-[10px] tracking-widest text-muted">
+                                {st.k}
+                              </dt>
+                              <dd className="mt-0.5 font-bold text-foreground">
+                                {st.v}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
+                    </div>
                   </EquipmentCard>
                 </div>
               ))}
             </div>
 
-            <p className="mt-4 font-mono text-xs text-muted" data-aos="fade-up">
-              Ammo refills at the machine: $120 for Slot 1, $100 for Slot 2
-              (+32 rounds, or +16 shells for the Double-Barrel). Buying a gun
-              replaces the weapon in your selected slot.
-            </p>
+            <div
+              className="mt-6 rounded-xl border border-ember/40 bg-ember/5 p-5"
+              data-aos="fade-up"
+            >
+              <p className="text-sm leading-6 text-muted">
+                <span className="font-mono text-xs font-bold tracking-widest text-ember uppercase">
+                  How scopes equip ·{" "}
+                </span>
+                Press [F] on a scope pickup to mount it directly onto your held
+                gun if its rail is empty — otherwise it goes into your backpack
+                (weight 5). Open your bag with [B] to drag scopes between your
+                bag and either weapon slot, or press [T] to cycle scopes.
+              </p>
+            </div>
+          </section>
+
+          {/* Backpacks */}
+          <section id="backpacks" className="border-b border-border/60 py-16 sm:py-20">
+            <div className="max-w-2xl" data-aos="fade-up">
+              <p className="font-mono text-xs tracking-widest text-ember uppercase">
+                {"// Section 05"}
+              </p>
+              <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+                Backpacks &amp; bag levels
+              </h2>
+              <p className="mt-3 text-muted">
+                You drop in with no bag — just <span className="font-mono text-ember">40</span> pocket
+                capacity. Loot a Level 1, 2, or 3 backpack to multiply what you
+                can carry. Individual items have no stack cap; only total bag
+                weight matters.
+              </p>
+            </div>
+
+            <div className="mt-10 grid gap-4 md:grid-cols-3 lg:gap-6">
+              {backpacks.map((b, i) => (
+                <div key={b.name} data-aos="fade-up" data-aos-delay={i * 80}>
+                  <EquipmentCard model={b.model} name={`${b.level} — ${b.name}`}>
+                    <div className="card card-plain group h-full overflow-hidden rounded-xl border border-border bg-surface">
+                      <div className="grid-bg relative flex h-48 items-center justify-center border-b border-border/60 bg-surface-2/60 p-4">
+                        <span className="absolute left-3 top-3 rounded border border-ember/40 bg-black/60 px-2 py-0.5 font-mono text-[11px] font-bold text-ember">
+                          {b.level}
+                        </span>
+                        <Image
+                          src={b.img}
+                          alt={`${b.level} ${b.name}`}
+                          width={512}
+                          height={512}
+                          className="max-h-full w-auto object-contain drop-shadow-[0_12px_22px_rgb(0_0_0/0.5)] transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="p-5">
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <h3 className="font-semibold">{b.name}</h3>
+                            <p className="mt-0.5 font-mono text-xs text-muted">
+                              {b.multiplier}
+                            </p>
+                          </div>
+                          <div className="shrink-0 text-right">
+                            <p className="font-mono text-lg font-bold text-ember">
+                              {b.capacity}
+                            </p>
+                            <p className="font-mono text-[10px] tracking-widest text-muted">
+                              CAPACITY
+                            </p>
+                          </div>
+                        </div>
+                        <p className="mt-3 text-sm leading-6 text-muted">
+                          {b.note}
+                        </p>
+                      </div>
+                    </div>
+                  </EquipmentCard>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <div
+                className="rounded-xl border border-border bg-surface p-5"
+                data-aos="fade-right"
+              >
+                <p className="font-mono text-xs font-bold tracking-widest text-ember uppercase">
+                  Item weights
+                </p>
+                <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
+                  {itemWeights.map((w) => (
+                    <li key={w.item} className="flex justify-between gap-4">
+                      <span>{w.item}</span>
+                      <span className="shrink-0 font-mono text-xs text-foreground">
+                        {w.weight}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div
+                className="rounded-xl border border-ember/40 bg-ember/5 p-5"
+                data-aos="fade-left"
+              >
+                <p className="font-mono text-xs font-bold tracking-widest text-ember uppercase">
+                  Inventory &amp; upgrades
+                </p>
+                <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
+                  <li>· Starting pockets hold <span className="font-mono text-foreground">40</span> weight — upgrade to <span className="font-mono text-foreground">100 / 180 / 300</span> with L1 / L2 / L3 bags.</li>
+                  <li>· Press [B] to open the full inventory screen with Character &amp; Weapon tabs.</li>
+                  <li>· Drag items outside the inventory window to drop them and free space.</li>
+                  <li>· Equipped backpacks render on your soldier&apos;s back in third-person and auto-hide in first-person.</li>
+                </ul>
+              </div>
+            </div>
           </section>
 
           {/* Consumables */}
           <section id="consumables" className="border-b border-border/60 py-16 sm:py-20">
             <div className="max-w-2xl" data-aos="fade-up">
               <p className="font-mono text-xs tracking-widest text-ember uppercase">
-                {"// Section 04"}
+                {"// Section 06"}
               </p>
               <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
                 Consumables
@@ -580,7 +975,7 @@ export default function DocsPage() {
             <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
               <div data-aos="fade-right">
                 <p className="font-mono text-xs tracking-widest text-ember uppercase">
-                  {"// Section 05"}
+                  {"// Section 07"}
                 </p>
                 <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
                   Cash &amp; the Supply Machine
@@ -657,7 +1052,7 @@ export default function DocsPage() {
           <section id="rounds" className="border-b border-border/60 py-16 sm:py-20">
             <div className="max-w-2xl" data-aos="fade-up">
               <p className="font-mono text-xs tracking-widest text-ember uppercase">
-                {"// Section 06"}
+                {"// Section 08"}
               </p>
               <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
                 Zombie rounds
@@ -737,13 +1132,82 @@ export default function DocsPage() {
                 </ul>
               </div>
             </div>
+
+            {/* Mutant Roster */}
+            <div id="mutants" className="mt-12 scroll-mt-24">
+              <div className="max-w-2xl" data-aos="fade-up">
+                <p className="font-mono text-xs tracking-widest text-blood uppercase">
+                  {"// Mutant Bosses"}
+                </p>
+                <h3 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
+                  Four mutant strains
+                </h3>
+                <p className="mt-2 text-sm text-muted">
+                  Mutants spawn in open streets (never through narrow windows),
+                  carry an overhead boss health bar, and pay +$120 extra on a
+                  headshot kill. Frag grenades deal ×2.2 blast damage against
+                  them.
+                </p>
+              </div>
+
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {mutantRoster.map((m, i) => (
+                  <div
+                    key={m.name}
+                    data-aos="fade-up"
+                    data-aos-delay={i * 70}
+                  >
+                    <div className="card card-zoom h-full overflow-hidden rounded-xl border border-blood/35 bg-surface">
+                      <div className="overflow-hidden border-b border-border/60">
+                        <Image
+                          src={m.img}
+                          alt={m.name}
+                          width={512}
+                          height={512}
+                          className="zoom-img aspect-square w-full object-cover"
+                        />
+                      </div>
+                      <div className="p-4">
+                        <p className="font-mono text-[11px] font-bold tracking-widest text-blood uppercase">
+                          {m.tier}
+                        </p>
+                        <h4 className="mt-1 font-semibold">{m.name}</h4>
+                        <p className="mt-2 text-xs leading-5 text-muted">
+                          {m.note}
+                        </p>
+                        <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border/60 font-mono text-xs">
+                          {[
+                            { k: "BASE HP", v: m.hp },
+                            { k: "BASE DMG", v: m.dmg },
+                            { k: "REACH", v: m.reach },
+                            { k: "BOUNTY", v: m.bounty },
+                          ].map((s) => (
+                            <div
+                              key={s.k}
+                              className="bg-surface-2/60 px-2.5 py-1.5"
+                            >
+                              <dt className="text-[10px] tracking-widest text-muted">
+                                {s.k}
+                              </dt>
+                              <dd className="mt-0.5 font-bold text-foreground">
+                                {s.v}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </section>
 
           {/* Battle Royale */}
           <section id="battleroyale" className="py-16 sm:py-20">
             <div className="max-w-2xl" data-aos="fade-up">
               <p className="font-mono text-xs tracking-widest text-ember uppercase">
-                {"// Section 07"}
+                {"// Section 09"}
               </p>
               <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
                 Battle Royale rules
