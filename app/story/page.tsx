@@ -9,7 +9,7 @@ import { StoryContent } from "@/components/story-content";
 export const metadata: Metadata = {
   title: "Story — Case File: Proyekto Bigas | REBOLUZYON",
   description:
-    "Ang buong kwento ng REBOLUZYON: ang lihim na kasunduan sa COMPLIANCE-7, ang korapsyon sa likod ng Ayuda Para sa Bayan, si VP Sarita, si Pilo, at ang pagbagsak ng Pilipinas.",
+    "Ang buong kathang-isip na kwento ng REBOLUZYON: ang lihim na kontrata sa COMPLIANCE-7, ang Proyektong Bigas ng Luzania Civil Relief Directorate, si Dr. Lira Vergara, si Kael, at ang pagbagsak ng Lungsod ng Silangan.",
 };
 
 export default function StoryPage() {

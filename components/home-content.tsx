@@ -7,229 +7,273 @@ import heroCrest from "@/public/reboluzyon-crest.png";
 
 const content = {
   fil: {
-    heroBadge: "ReboluZyon · 2036 · Isang Unity 6 Survival Experience",
+    heroBadge: "ReboluZyon · 2036 · Unity 6 Survival & Online Multiplayer",
     heroTitle1: "Bumagsak ang lungsod.",
     heroTitle2: "Ikaw, hindi.",
     heroLead:
-      "Dinadala ka ng REBOLUZYON sa isang patay na lungsod sa Pilipinas na puno ng mga zombie. Lumaban sa tumitinding alon ng kalaban, mag-scavenge ng mga gamit, at talunin ang ibang survivor para ikaw ang matirang buhay.",
+      "Dinadala ka ng REBOLUZYON sa Lungsod ng Silangan at Flooded Village — mga patay na sektor sa kathang-isip na Republika ng Luzania. Lumaban sa tumitinding alon ng zombie at Blood Moon, mag-scavenge ng mga gamit, at harapin ang mga rival survivor sa Solo, Duo, o Alliance Mode.",
     heroDownload: "I-download para sa Windows",
     heroExplore: "Tuklasin ang Laro",
-    heroMeta: "Libre · Windows · v0.1.3 — agarang download, walang redirect",
+    heroMeta: "Libre · Windows · v0.1.23 — may built-in auto-updater, walang redirect",
     scroll: "Scroll",
     stats: [
       { value: "Unity 6", label: "Game Engine" },
-      { value: "20", label: "Zombie Spawn Points" },
-      { value: "67", label: "Surprise Ambush Zones" },
-      { value: "2", label: "Game Modes" },
+      { value: "5", label: "Playable Operatives" },
+      { value: "2", label: "Playable Maps" },
+      { value: "4", label: "Game Modes" },
     ],
     dossierEyebrow: "// Classified Dossier",
     dossierTitle1: "Taong 2036.",
     dossierTitle2: "Bumagsak ang bayan.",
     dossierSub:
-      "Korapsyon ang nagpondo sa eksperimento. Ang eksperimento ang nagpabagsak sa bayan. Ito ang totoong nangyari.",
+      "Kasakiman ng korporasyon ang nagpondo sa eksperimento. Ang eksperimento ang nagpabagsak sa lungsod. Ito ang kathang-isip na kwento ng pagbagsak.",
     photo1Caption: "Recovered photo — downtown sector, day 3 of the collapse",
     photo2Caption: "Recovered photo — evacuation route, day 1",
     caseFileLabel: "CASE FILE: PROYEKTO BIGAS",
     dossierP1:
-      "Bago nagkaroon ng mga zombie, matagal nang nahaharap ang Pilipinas sa matinding korapsyon — ghost flood control, pekeng proyekto, kickback, vote buying, at political dynasty. Tuwing may eskandalo, nagbabato ang Palasyo ng ayuda para pagtakpan ang nakawan — hanggang sa hindi na ito gumana.",
-    dossierP2a: "Noong 2034, dumating ang lihim na alok mula sa Estados Unidos: ang ",
+      "Bago nagkaroon ng mga zombie, matagal nang kontrolado ng Luzania Civil Relief Directorate (CRD) ang rasyon at imprastraktura sa Republika ng Luzania — mga shell clinic, monopolyo sa kontrata, at pilit na ration cards. Tuwing may reklamo, nagbabato ang Direktorado ng ayuda para patahimikin ang mga distrito — hanggang sa hindi na ito gumana.",
+    dossierP2a: "Noong 2034, dumating ang lihim na alok mula sa Helios Bio-Logistics: ang ",
     dossierP2b:
-      ", isang compound na pampamanhid ng galit at pampasunod sa tao. Pumirma si ",
+      ", isang synthetic neuro-suppressant na pampamanhid ng galit at pampasunod sa tao. Pumirma si ",
     dossierP2c:
-      " kapalit ng bilyun-bilyong dolyar at armas. Isinama nila ito sa bigas, gamot, at ",
+      " kapalit ng bilyun-bilyong kredito at armored gear. Isinama nila ito sa bigas, gamot, at ",
     dossierP2d: ' sa ilalim ng "Ayuda Para sa Bayan."',
     dossierQuote:
-      '"Hindi gamot ang hindi mo masasabi kung ano ang laman." — VP Sarita',
+      '"Hindi gamot ang hindi mo masasabi kung ano ang laman." — Dr. Lira Vergara',
     dossierP3a: "Si ",
     dossierP3b:
-      " lang ang tumutol — kaya pinahiya siya, binawasan ng pondo, at sinisi sa harap ng bayan. Nang mag-overdose ang mga tao sa ayuda at bumagsak ang gobyerno sa loob ng pitong araw, nagpadala siya ng mensahe sa kapatid niyang si ",
-    dossierP3c: " — isang dating sundalong hindi kailanman kumain ng ayuda.",
+      " lang ang tumutol — kaya tinanggalan siya ng lisensya, pinutulan ng pondo ang lab niya, at pinagbintangan ng sabotahe. Nang mag-overdose ang mga tao sa rasyon at bumagsak ang Lungsod ng Silangan sa loob ng pitong araw, nagpadala siya ng naka-encrypt na mensahe sa kapatid niyang si ",
+    dossierP3c: " — isang dating rescue trooper na hindi kailanman kumain ng rasyon ng CRD.",
+    dossierDisclaimer:
+      "Kathang-isip lamang. Lahat ng tauhan, korporasyon, bansa, at pangyayari ay imbento para sa laro.",
     dossierEnd: "DITO NAGSISIMULA ANG REBOLUZYON.",
     dossierBtn: "Basahin ang Buong Kwento →",
     modesEyebrow: "// Game Modes",
-    modesTitle: "Dalawang paraan para lumaban",
+    modesTitle: "Apat na paraan para lumaban",
     modesDesc:
-      "Piliin ang laban mo — harapin ang walang katapusang alon ng zombie, o talunin ang lahat ng ibang survivor sa lungsod.",
+      "Harapin ang walang katapusang horde sa Survival, makipag-agawan sa AI Battle Royale, sumabak sa Online Multiplayer & Alliance Mode, o mag-ensayo sa Practice Range.",
     modes: [
       {
         title: "Wave Survival",
         image: "/mode-survival.jpg",
         description:
-          "Lumaban sa tumitinding rounds ng mga zombie. Bawat wave ay mas malakas, mas mabilis, at mas delikado — hanggang kailan ka tatagal?",
-        tag: "ZombieSpawner + RoundManager",
+          "Lumaban sa tumitinding rounds ng undead na may Day/Night cycle, Blood Moon events, breakable window barricades, at Subject 001 Boss Waves tuwing ika-5 round.",
+        tag: "Solo Survival · Day/Night · Blood Moon",
       },
       {
-        title: "Battle Royale",
+        title: "AI Battle Royale",
         image: "/mode-battleroyale.jpg",
         description:
-          "Hindi ka nag-iisa sa patay na lungsod. May ibang survivor na naghahanap ng parehong loot — at ikaw ang target nila. Ang huling matira ang panalo.",
-        tag: "RivalSurvivorSpawner + BattleRoyaleHUD",
+          "Hindi ka nag-iisa sa patay na lungsod. Lumiliit ang 5-phase Toxic Fog Safe Zone habang naghahanap ng loot at nagbabarilan ang mga rival AI survivor. Huling matira ang panalo.",
+        tag: "SafeZoneManager · RivalSurvivorAI · Death Loot",
+      },
+      {
+        title: "Online Multiplayer & Alliance",
+        image: "/map-philippine-city.png",
+        description:
+          "Hanggang 8 players online sa Solo, Duo, o Alliance Mode. Makipag-team-up sa gitna ng laban — o tahimik na magtaksil. May Betrayed Pass counter-shield, Vivox voice chat, at TEAM/ALL text chat.",
+        tag: "Netcode · Solo / Duo / Alliance · Vivox Voice",
+      },
+      {
+        title: "Practice Range & Test Room",
+        image: "/story-outbreak.jpg",
+        description:
+          "23-step interactive tutorial na may live pointer guides para sanayin ang baril, scope, at throwables — plus Private Sandbox Test Room para subukan ang armas, skins, at mutants.",
+        tag: "23-Step Tutorial · Sandbox Armory [P]",
       },
     ],
     featuresEyebrow: "// Features",
     featuresTitle: "Dinisenyo para sa matinding tensyon",
     featuresDesc:
-      "Bawat sistema ay ginawa sa isang tanong: ano ang mangyayari kapag sabay-sabay nagkagulo ang lahat?",
+      "Mula TPP/FPP combat at Blood Moon hanggang online betrayal at 3D gun skins — lahat ng sistema ay sabay-sabay na susubok sa iyo.",
     features: [
       {
-        title: "Third-Person Combat",
+        title: "Dual Perspective (TPP / FPP)",
         description:
-          "Kontrolin ang sundalo gamit ang full third-person camera rig, character movement, at weapon HUD na real-time ang pagsubaybay sa firepower.",
+          "Magpalit anumang oras sa pagitan ng Third-Person at First-Person ([V]) na may weapon hand IK, 3 stances, tactical compass, at interactive full map ([M]) na may waypoints.",
         tag: "PlayerController + ThirdPersonCamera",
       },
       {
-        title: "Zombie Wave Survival",
+        title: "Day / Night & Blood Moon",
         description:
-          "Walang katapusang rounds ng undead. Pinapanatili ng pooled zombie spawner at round manager ang pressure sa 20 spawn points sa lungsod.",
-        tag: "ZombieSpawner + RoundManager",
+          "Mula Day at Dusk patungong Night (1.5× Cash) at Blood Moon tuwing ika-2 gabi (2.5× Cash, enraged horde, 100% mutant gear drops, at Dawn Survival Cache).",
+        tag: "NightAtmosphereManager + NightLootDrop",
       },
       {
-        title: "Battle Royale Mode",
+        title: "Online Alliance, Betrayal & Voice",
         description:
-          "Hindi ka nag-iisa. May mga rival survivor na naghahanap ng parehong loot — at ikaw. Ang huling buhay ang panalo.",
-        tag: "RivalSurvivorSpawner + BattleRoyaleHUD",
+          "Mag-squad sa Solo, Duo, o Alliance Mode. Bumuo ng kasunduan sa laban, magtaksil nang walang abiso, o magbaon ng Betrayed Pass (15s immunity). May Vivox ALL/TEAM voice chat.",
+        tag: "AllianceManager + Vivox Voice Chat",
       },
       {
-        title: "Loot & Scavenge",
+        title: "50-Tier Battle Pass & Armory",
         description:
-          "Bawat bahay ay sugal. Nagkakalat ang dynamic loot spawner ng mga baril, bala, at supply sa loob ng mga gusali.",
-        tag: "HouseLootSpawner",
+          "Umangat sa Season 1: Outbreak Pass na may 10 Mystery Supply Boxes, 6-tier Rarity Cards, 10-stat Weapon Upgrades, 95 Medals, Daily Quests, at 17-tier Ranked Ladder.",
+        tag: "BattlePassData + WeaponUpgradeData",
       },
       {
-        title: "Surprise Encounters",
+        title: "50+ 3D Gun Skins & VIP Flame Aura",
         description:
-          "May 67 ambush zones kaya walang tunay na ligtas na lugar. Maling liko lang at sasalubungin ka ng panganib.",
-        tag: "SurpriseZombieManager",
+          "14 base weapons na unlocked agad, 50+ custom 3D gun skins (Standard hanggang Mythic) na may custom URP VIP edge-fire aura, 4 backpack skins, 5 throwables, at 7 bomb skins.",
+        tag: "WeaponSkinData + VipWeaponAuraVfx",
       },
       {
-        title: "Tactical Minimap",
+        title: "Signed Auto-Updater & Cloud Sync",
         description:
-          "Live overhead view mula sa minimap camera para makita ang mga banta, makapagplano ng ruta, at hindi ma-corner.",
-        tag: "MinimapCamera + Canvas UI",
+          "ECDSA-signed HDiffPatch delta updates na nag-a-update diretso sa loob ng laro, may Unity Cloud Save, Google/Facebook sign-in, friends, at global leaderboards.",
+        tag: "ReboluZyonUpdater + UGS Cloud Save",
       },
     ],
-    survivorsEyebrow: "// Survivors",
-    survivorsTitle: "Piliin ang survivor mo",
+    survivorsEyebrow: "// Playable Operatives",
+    survivorsTitle: "Piliin ang operative mo",
     survivorsDesc:
-      "Tatlong klase. Tatlong estilo ng laban. Piliin kung alin ang pinakamatagal kang pananatilihing buhay.",
+      "Limang playable operative na may sari-sariling karakter, gear, at presyo sa Armory Shop — plus rotating 7-day exclusive remote operatives sa Weekly Rewards.",
     survivors: [
       {
         name: "Soldier",
-        role: "Assault",
+        role: "SWAT Tactical Operator",
+        price: "DEFAULT · FREE",
         image: "/portrait-soldier.png",
         description:
-          "Ang pangunahing sundalo (Pilo). May gas mask at rifle na ginawa para sa matagalang bakbakan sa frontline.",
+          "Standard-issue gas-masked SWAT operator na may balanseng combat gear. Handa sa unang salang sa frontline ng outbreak.",
       },
       {
-        name: "Recon",
-        role: "Scout",
-        image: "/portrait-recon.png",
+        name: "Kael",
+        role: "Standing Guard · Frontline Sentinel",
+        price: "$15,000",
+        image: "/portrait-kael.png",
         description:
-          "Naka-hood, naka-goggles, at mabilis kumilos. Nakakakita ng ambush bago pa ito mangyari at mabilis mag-loot.",
+          "Si Kael Vergara — dating coastal rescue at tactical trooper na umalis sa CRD Security Corps. Sanay sa matagalang bakbakan sa frontline.",
       },
       {
-        name: "Cyber",
-        role: "Heavy",
-        image: "/portrait-cyber.png",
+        name: "Lira",
+        role: "Ivory Elegance · Agile Recon",
+        price: "$12,000",
+        image: "/portrait-lira.png",
         description:
-          "Eksperimental na powered armor mula sa mismong lab ng COMPLIANCE-7. Mas mabagal pero napakahirap pabagsakin.",
+          "Si Dr. Lira Vergara — ang nag-iisang bio-safety auditor na tumutol sa COMPLIANCE-7. Mabilis kumilos at eksperto sa pag-ikot sa mga bumagsak na sektor.",
+      },
+      {
+        name: "Rael",
+        role: "White Space · Precision Strike",
+        price: "$7,500",
+        image: "/portrait-rael.png",
+        description:
+          "Si Director Rael Montoya — dating pinuno ng Civil Relief Directorate. Kalkulado, malamig magdesisyon, at nakatuon sa precision strike.",
+      },
+      {
+        name: "Survivor",
+        role: "Tactical Survivor · Field Specialist",
+        price: "$18,000",
+        image: "/portrait-survivor.png",
+        description:
+          "Beteranong wasteland field specialist na naka-shemagh, plate carrier, at tactical radio. Dinisenyo para sa matagalang survival at scavenging.",
       },
     ],
-    mutantsEyebrow: "// Mutants",
+    mutantsEyebrow: "// Mutants & Threats",
     mutantsTitle: "Kilalanin ang mga mutant boss",
     mutantsDesc:
-      "Warm-up lang ang mga normal na infected. Simula Round 2, apat na malalaking mutant strain ang gagala sa kalsada — may malaking HP, mabigat na hampas, at malaking bounty.",
+      "Warm-up lang ang mga normal na infected. Simula Round 2, may mga malalaking mutant boss na may special abilities — at tuwing ika-5 round, papasok si Subject 001: Apex Mutant.",
     mutants: [
       {
         name: "Mutant Brute",
-        tier: "Heavy Boss",
+        tier: "Heavy Boss · Charge",
         hp: "480 HP",
         dmg: "32 DMG",
         image: "/enemies/mutant-brute.png",
         description:
-          "Matigas at walang tigil. Kayang tiisin ang maliliit na bala at mabilis lumapit gamit ang mabibigat na hakbang.",
+          "Matigas at walang tigil. Gumagamit ng Heavy Charge na may malakas na knockback at kayang tiisin ang maliliit na bala.",
       },
       {
         name: "Mutant Tank",
-        tier: "Toxic Boss",
+        tier: "Toxic Boss · Acid Spit",
         hp: "500 HP",
         dmg: "34 DMG",
         image: "/enemies/mutant-tank.png",
         description:
-          "May nakalalasong kemikal at makapal na balat. Isang buong magazine ang kailangan — asintahin ang ulo o gumamit ng sniper.",
+          "May nakalalasong kemikal at bumubuga ng Acid Spit na nag-iiwan ng Toxic Cloud AoE hazard. Asintahin ang ulo o gumamit ng sniper.",
       },
       {
         name: "Mutant Crusher",
-        tier: "Crimson Boss",
+        tier: "Crimson Boss · Ground Slam",
         hp: "520 HP",
         dmg: "35 DMG",
         image: "/enemies/mutant-crusher.png",
         description:
-          "Nagliliwanag ang pulang ugat dahil sa blue crystal overdose. Mas mahaba ang abot at mabagsik ang overhead smash.",
+          "Nagliliwanag ang pulang ugat dahil sa blue crystal overdose. May telegraphed Ground Slam shockwave na dumudurog sa na-corner.",
       },
       {
         name: "Apex Mutant",
-        tier: "Apex Boss",
-        hp: "560 HP",
+        tier: "Subject 001 · Boss Wave",
+        hp: "560+ HP",
         dmg: "38 DMG",
         image: "/enemies/mutant-apex.png",
         description:
-          "Subject 001 mula sa lab. Pinakamalakas, pinakamataas ang HP, pinakamasakit humampas, at pinakamalaki ang pabuya.",
+          "Lumalabas tuwing Round 5, 10, 15 na may Boss Health Bar. Pinagsasama ang Ground Slam at Charge, nag-e-Enrage sa 40% HP, at nagda-drop ng Boss Loot.",
+      },
+    ],
+    extraThreats: [
+      {
+        badge: "NEW MUTANT BOSS · 480 HP · 32 DMG",
+        name: "Horror Stalker",
+        detail:
+          "Mabigat at nakakayanig na bagong mutant strain. Gumagamit ng parabolic Shadow Pounce leap na may landing shockwave, Nightmare Screech na nagpapabilis sa katabing zombies, at Necrotic Acid Spit.",
+      },
+      {
+        badge: "PACK HUNTERS · 85–110 HP",
+        name: "Grimfang Dog, Ghouls & Infected",
+        detail:
+          "Bukod sa Walkers at Runners (na puwedeng barilin sa binti para maging mabagal na crawler), humahabol na rin ang mabibilis na Grimfang Dogs sa mga kalsada at eskinita.",
       },
     ],
     worldEyebrow: "// The World",
-    worldTitle: "Isang lungsod sa Pilipinas, matapos ang pagbagsak",
+    worldTitle: "Dalawang larangan ng survival",
     worldDesc:
-      "Nagsimula ang outbreak sa downtown at hindi na napigilan. Ang natira ay pamilyar na mga bahay, bakanteng kalsada, at baybaying wala nang lumalangoy.",
-    worldCaption: "In-game: PhilippineCityScene",
+      "Mula sa bagong-ayos na Pinoy barangay ng Lungsod ng Silangan hanggang sa maulap na baybayin ng Flooded Village — bawat mapa ay may interactive doors, Supply Machines, at 5-phase Toxic Fog.",
+    worldCaption: "Philippine City — Lungsod ng Silangan (Urban Barangay Map)",
     world: [
       {
-        name: "Philippine City",
+        name: "Philippine City (Lungsod ng Silangan)",
         detail:
-          "Gawang-kamay na urban map — mga bahay, kalsada, at props na hango sa totoong kalye ng Pilipinas.",
+          "Overhauled Pinoy barangay na may 62 grounded shanty houses, makikitid na eskinita, sari-sari stores, mga poste na may kawad ng kuryente, at interactive na pinto.",
       },
       {
-        name: "Coastal Terrain",
+        name: "Flooded Village",
         detail:
-          "Malawak na lupain na nakaharap sa dagat, may mga puno at bato na humuhubog sa bawat laban.",
+          "Maulap na post-apocalyptic coastal village na may mga kahoy na kabina, breakable window barricades, gubat, at lubog na baybayin.",
       },
       {
-        name: "Living Streets",
+        name: "Dynamic Cycle & Toxic Fog",
         detail:
-          "Mga props sa kalsada at ticket machine na nagpaparamdam na buhay ang lungsod — bago ito namatay.",
+          "Sabay na umiikot ang Day/Dusk/Night/Blood Moon lighting, surprise ambush zones, at lumiliit na 5-phase Safe Zone na nagtatapos sa isang random Supply Machine.",
       },
     ],
     techEyebrow: "// Under the Hood",
-    techTitle: "Pinapatakbo ng modernong Unity",
+    techTitle: "Pinapatakbo ng modernong Unity 6",
     roadmapEyebrow: "// Roadmap",
     roadmapTitle: "Ano ang susunod sa ReboluZyon",
     roadmapDesc:
-      "Hindi pa tapos ang laban — at tuloy-tuloy din ang development. Ito ang mga susunod na dagdag.",
+      "Live na ang Alliance Mode, Silent Betrayal, Betrayed Pass, Blood Moon, 50-Tier Battle Pass, at 3D Gun Skins. Ito ang mga susunod na dagdag.",
     inDevelopment: [
       {
-        title: "Friendly Fire",
-        badge: "Ginagawa Pa",
+        title: "Directorate Enforcer Vaults",
+        badge: "Susunod",
         description:
-          "Mas seryoso ang squad battle. Ang ligaw na bala ay tatama sa kakampi — i-on para sa hardcore rules, o i-off para sa casual run.",
+          "Mga selyadong CRD supply vault na binabantayan ng nag-mutate na bio-containment commanders at naglalaman ng high-tier loot at lore dossiers.",
       },
       {
-        title: "Betrayal System",
-        badge: "Ginagawa Pa",
+        title: "Seasonal Events & Remote Drops",
+        badge: "Tuloy-Tuloy",
         description:
-          "Pansamantala lang ang tiwala. Kahit may kasunduan na, puwedeng kanselahin ng sinuman ang pact at balikan ang sariling squad sa gitna ng laban.",
+          "Mga bagong rotating 7-day exclusive operatives (tulad ng Batik), seasonal Battle Pass chapters, at zero-patch remote R2 asset drops.",
       },
     ],
     horizonEyebrow: "// On the Horizon",
     onTheHorizon: [
       {
-        title: "Corrupt Elite Bosses",
-        description:
-          "Mga nag-mutate na dating opisyal na ginawang mini-boss, nagbabantay ng nakaw na loot sa loob ng government buildings.",
-      },
-      {
         title: "Faction Standing",
         description:
-          "Mga Rebelde vs. Gov't Remnants. Ang pagbawi sa mga distrito ay nagbubukas ng ligtas na ruta, vendor, at reinforcements.",
+          "Mga Rebelde vs. CRD Remnants. Ang pagbawi sa mga distrito ay nagbubukas ng ligtas na ruta, vendor, at reinforcements.",
       },
       {
         title: "Jeepney War-Rig",
@@ -251,254 +295,305 @@ const content = {
         description:
           "Kunin ang broadcast towers para makita ang intel sa mapa, i-jam ang comms ng kalaban, o tawagin ang mga NPC survivor.",
       },
+      {
+        title: "Expanded Story Campaign",
+        description:
+          "Sundan ang naka-encrypt na signal ni Dr. Lira sa mga bagong sektor ng Republika ng Luzania upang ilantad ang Proyektong Bigas.",
+      },
     ],
     downloadEyebrow: "// Download",
     downloadTitle: "Kunin ang REBOLUZYON para sa Windows",
     downloadDesc:
-      "Libreng laruin · Version 0.1.3. Piliin ang installer — agad magsisimula ang download, walang redirect.",
+      "Libreng laruin · Version 0.1.23. Piliin ang installer — agad magsisimula ang download, at awtomatikong mag-u-update sa loob ng laro kapag may bagong patch.",
     recommended: "RECOMMENDED",
     portable: "PORTABLE",
+    exeSize: "~231 MB",
+    zipSize: "PORTABLE ZIP",
     exeDesc:
-      "One-click installer — inaayos agad ang laro at shortcuts para sa iyo.",
+      "One-click installer — inaayos agad ang laro, shortcuts, at built-in signed auto-updater.",
     exeAction: "↓ I-download ang installer",
     zipDesc:
       "Portable build — i-extract kahit saan at laruin agad, hindi kailangan mag-install.",
     zipAction: "↓ I-download ang zip",
     sysReqEyebrow: "// System Requirements",
     sysReqNote:
-      "Kaya ng integrated graphics (Intel Iris Xe / Radeon Vega) sa Low settings — object-pooled at throttled ang zombie AI. Isaksak ang laptop para sa buong GPU clock.",
+      "Kaya ng integrated graphics (Intel Iris Xe / Radeon Vega) sa Low settings — object-pooled ang zombie AI at spatially culled ang mapa. Isaksak ang laptop para sa buong GPU clock.",
     itchPrefix: "Direktang naka-host sa ",
     itchSuffix: " — i-follow ang dev, i-rate ang laro, at mag-iwan ng feedback.",
     ctaTitle1: "Handa ka na bang ",
     ctaTitle2: "mabuhay",
     ctaDesc:
-      "Hindi naghihintay ang horde. Kunin ang gamit mo, bantayan ang likod mo, at tingnan kung ilang rounds ka tatagal.",
+      "Hindi naghihintay ang horde. Piliin ang operative mo, bantayan ang kakampi mo, at tingnan kung ilang Blood Moon ka tatagal.",
     ctaBtn: "I-download ang REBOLUZYON",
   },
   en: {
-    heroBadge: "ReboluZyon · 2036 · A Unity 6 Survival Experience",
+    heroBadge: "ReboluZyon · 2036 · Unity 6 Survival & Online Multiplayer",
     heroTitle1: "The city fell.",
     heroTitle2: "You didn't.",
     heroLead:
-      "REBOLUZYON drops you into a dead Philippine city crawling with the undead. Fight through escalating waves, scavenge what the fallen left behind, and outgun rival survivors to be the last one standing.",
+      "REBOLUZYON drops you into Lungsod ng Silangan and Flooded Village — fallen sectors of the fictional Republic of Luzania. Fight escalating hordes through Day/Night & Blood Moon cycles, scavenge gear, and outlast rival survivors in Solo, Duo, or Alliance Mode.",
     heroDownload: "Download for Windows",
     heroExplore: "Explore the Game",
-    heroMeta: "Free · Windows · v0.1.3 — instant download, no redirect",
+    heroMeta: "Free · Windows · v0.1.23 — built-in auto-updater, no redirect",
     scroll: "Scroll",
     stats: [
       { value: "Unity 6", label: "Game Engine" },
-      { value: "20", label: "Zombie Spawn Points" },
-      { value: "67", label: "Surprise Ambush Zones" },
-      { value: "2", label: "Game Modes" },
+      { value: "5", label: "Playable Operatives" },
+      { value: "2", label: "Playable Maps" },
+      { value: "4", label: "Game Modes" },
     ],
     dossierEyebrow: "// Classified Dossier",
     dossierTitle1: "Year 2036.",
-    dossierTitle2: "The nation fell.",
+    dossierTitle2: "The city fell.",
     dossierSub:
-      "Corruption funded the experiment. The experiment ended the world. This is how it happened.",
+      "Corporate greed funded the experiment. The experiment ended the city. Here is the fictional story of the collapse.",
     photo1Caption: "Recovered photo — downtown sector, day 3 of the collapse",
     photo2Caption: "Recovered photo — evacuation route, day 1",
     caseFileLabel: "CASE FILE: PROYEKTO BIGAS",
     dossierP1:
-      "Before the undead walked the streets, the Philippines was drowning in corruption — ghost flood control, fake projects, kickbacks, vote buying, and political dynasties. Every time a scandal broke, the Palace handed out relief aid to bury the headlines — until it stopped working.",
-    dossierP2a: "In 2034, a secret offer arrived from the United States: ",
+      "Before the undead walked the streets, the Luzania Civil Relief Directorate (CRD) tightly controlled rations and infrastructure across the Republic of Luzania — shell quarantine clinics, supply monopolies, and mandatory ration cards. Whenever unrest broke out, the Directorate flooded the districts with relief boxes to keep the peace — until it stopped working.",
+    dossierP2a: "In 2034, a secret offer arrived from Helios Bio-Logistics: ",
     dossierP2b:
-      ", a compound built to numb anger and enforce obedience. ",
+      ", a synthetic neuro-suppressant built to numb anger and enforce compliance. ",
     dossierP2c:
-      " signed the deal in exchange for billions in aid and weapons. They mixed it into rice, medicine, and ",
+      " signed the contract in exchange for billions in credits and armored gear. They mixed it into rice, medicine, and ",
     dossierP2d: ' under "Ayuda Para sa Bayan."',
     dossierQuote:
-      '"It isn\'t medicine if you can\'t tell people what\'s inside." — VP Sarita',
+      '"It isn\'t medicine if you can\'t tell people what\'s inside." — Dr. Lira Vergara',
     dossierP3a: "",
     dossierP3b:
-      " was the only one who refused — so she was humiliated, defunded, and blamed before the public. When the nation overdosed on the aid and the government collapsed in seven days, she sent an encrypted message to her brother ",
-    dossierP3c: " — a former soldier who never touched the relief goods.",
+      " was the only bio-safety auditor who refused clearance — so her license was revoked, her lab defunded, and she was accused of sabotage. When the districts overdosed on the rations and Lungsod ng Silangan collapsed in seven days, she sent an encrypted distress signal to her brother ",
+    dossierP3c: " — a former rescue trooper who never touched CRD rations.",
+    dossierDisclaimer:
+      "Work of fiction. All characters, corporations, nations, and events are entirely fictional.",
     dossierEnd: "HERE BEGINS THE REVOLUTION.",
     dossierBtn: "Read Full Story →",
     modesEyebrow: "// Game Modes",
-    modesTitle: "Two ways to die trying",
+    modesTitle: "Four ways to fight",
     modesDesc:
-      "Pick your poison — hold out against the endless horde, or outlast every other survivor left in the city.",
+      "Hold the line in Wave Survival, outlast rivals in AI Battle Royale, squad up (or betray) in Online Multiplayer & Alliance Mode, or drill in Practice Range.",
     modes: [
       {
         title: "Wave Survival",
         image: "/mode-survival.jpg",
         description:
-          "Hold the line against escalating rounds of the undead. Every wave hits harder, faster, and meaner — how long can you last?",
-        tag: "ZombieSpawner + RoundManager",
+          "Hold out against escalating rounds with a dynamic Day/Night cycle, Blood Moon events, breakable window barricades, and Subject 001 Boss Waves every 5th round.",
+        tag: "Solo Survival · Day/Night · Blood Moon",
       },
       {
-        title: "Battle Royale",
+        title: "AI Battle Royale",
         image: "/mode-battleroyale.jpg",
         description:
-          "You're not alone in the dead city. Rival survivors drop in hunting the same loot — and you. Last one standing walks away.",
-        tag: "RivalSurvivorSpawner + BattleRoyaleHUD",
+          "You're not alone in the dead city. A 5-phase Toxic Fog Safe Zone closes in while rival AI survivors loot houses and hunt each other — and you. Last one standing wins.",
+        tag: "SafeZoneManager · RivalSurvivorAI · Death Loot",
+      },
+      {
+        title: "Online Multiplayer & Alliance",
+        image: "/map-philippine-city.png",
+        description:
+          "Up to 8 players online across Solo, Duo, and Alliance Mode. Form mid-match pacts — or break them silently. Includes Betrayed Pass counter-shields, Vivox voice chat, and TEAM/ALL text chat.",
+        tag: "Netcode · Solo / Duo / Alliance · Vivox Voice",
+      },
+      {
+        title: "Practice Range & Test Room",
+        image: "/story-outbreak.jpg",
+        description:
+          "Guided 23-step interactive tutorial with pointer cues to master guns, scopes, and throwables — plus Private Sandbox Test Rooms to test any weapon, skin, or mutant.",
+        tag: "23-Step Tutorial · Sandbox Armory [P]",
       },
     ],
     featuresEyebrow: "// Features",
     featuresTitle: "Built to keep you on the edge",
     featuresDesc:
-      "Every system is designed around one question: what happens when everything goes wrong at once?",
+      "From dual TPP/FPP combat and Blood Moon nights to silent online betrayal and 3D VIP weapon skins — every system raises the stakes.",
     features: [
       {
-        title: "Third-Person Combat",
+        title: "Dual Perspective (TPP / FPP)",
         description:
-          "Take control of a soldier with a full third-person camera rig, character controller movement, and a weapon HUD tracking your firepower in real time.",
+          "Switch seamlessly between Third-Person and First-Person ([V]) with full weapon hand IK, 3 stances, top directional compass, and an interactive full map ([M]) with waypoints.",
         tag: "PlayerController + ThirdPersonCamera",
       },
       {
-        title: "Zombie Wave Survival",
+        title: "Day / Night & Blood Moon",
         description:
-          "Endless rounds of the undead. A pooled zombie spawner and round manager keep the pressure escalating across 20 spawn points around the city.",
-        tag: "ZombieSpawner + RoundManager",
+          "Loot safely by Day, then survive Night (1.5× Cash) and every-2nd-night Blood Moons (2.5× Cash, enraged hordes, 100% mutant gear drops, and Dawn Survival Caches).",
+        tag: "NightAtmosphereManager + NightLootDrop",
       },
       {
-        title: "Battle Royale Mode",
+        title: "Online Alliance, Betrayal & Voice",
         description:
-          "You're not the only survivor out there. Rival survivors drop into the map hunting the same loot — and you. Last one standing wins.",
-        tag: "RivalSurvivorSpawner + BattleRoyaleHUD",
+          "Drop into Solo, Duo, or Alliance rooms. Team up mid-match, betray silently with zero warning, or carry a Betrayed Pass (15s immunity). Full Vivox ALL/TEAM voice chat included.",
+        tag: "AllianceManager + Vivox Voice Chat",
       },
       {
-        title: "Loot & Scavenge",
+        title: "50-Tier Battle Pass & Armory",
         description:
-          "Every house is a gamble. Dynamic loot spawners scatter weapons, ammo, and supplies through buildings — grab what you can before the horde does.",
-        tag: "HouseLootSpawner",
+          "Grind Season 1: Outbreak Pass with 10 Mystery Supply Boxes, 6-tier Rarity Cards, 10-stat Weapon Upgrades, 95 Medals, Daily Quests, and a 17-tier Ranked Ladder.",
+        tag: "BattlePassData + WeaponUpgradeData",
       },
       {
-        title: "Surprise Encounters",
+        title: "50+ 3D Gun Skins & VIP Flame Aura",
         description:
-          "Sixty-seven ambush zones mean nowhere is truly safe. Turn the wrong corner and the city reminds you who's in charge.",
-        tag: "SurpriseZombieManager",
+          "All 14 base weapons unlocked from the start, plus 50+ custom 3D gun skins (Standard to Mythic) with custom URP edge-fire flame auras, 4 backpack skins, 5 throwables, and 7 bomb skins.",
+        tag: "WeaponSkinData + VipWeaponAuraVfx",
       },
       {
-        title: "Tactical Minimap",
+        title: "Signed Auto-Updater & Cloud Sync",
         description:
-          "A dedicated minimap camera renders a live overhead view, so you can track threats, plan routes, and never get cornered.",
-        tag: "MinimapCamera + Canvas UI",
+          "ECDSA-signed HDiffPatch binary delta updates patch your install right from the lobby, backed by Unity Cloud Save, Google/Facebook sign-in, friends, and global leaderboards.",
+        tag: "ReboluZyonUpdater + UGS Cloud Save",
       },
     ],
-    survivorsEyebrow: "// Survivors",
-    survivorsTitle: "Choose your survivor",
+    survivorsEyebrow: "// Playable Operatives",
+    survivorsTitle: "Choose your operative",
     survivorsDesc:
-      "Three classes. Three ways to fight. Pick the one that keeps you breathing longest.",
+      "Five playable operatives ready to deploy from the Armory Shop — alongside rotating 7-day exclusive remote operatives in Weekly Rewards.",
     survivors: [
       {
         name: "Soldier",
-        role: "Assault",
+        role: "SWAT Tactical Operator",
+        price: "DEFAULT · FREE",
         image: "/portrait-soldier.png",
         description:
-          "The standard-issue survivor (Pilo). A gas-masked rifleman built for sustained frontline combat — the first face the horde learns to fear.",
+          "Standard-issue gas-masked SWAT operator with balanced combat gear. Built for sustained frontline combat from your very first deployment.",
       },
       {
-        name: "Recon",
-        role: "Scout",
-        image: "/portrait-recon.png",
+        name: "Kael",
+        role: "Standing Guard · Frontline Sentinel",
+        price: "$15,000",
+        image: "/portrait-kael.png",
         description:
-          "Hooded, goggled, and gone before you hear him. Recon spots ambushes before they spring and loots fast.",
+          "Kael Vergara — former coastal rescue and tactical trooper who walked away from the CRD Security Corps. Hardened for relentless frontline firefights.",
       },
       {
-        name: "Cyber",
-        role: "Heavy",
-        image: "/portrait-cyber.png",
+        name: "Lira",
+        role: "Ivory Elegance · Agile Recon",
+        price: "$12,000",
+        image: "/portrait-lira.png",
         description:
-          "Experimental powered armor forged inside the COMPLIANCE-7 lab. Slower, louder, and nearly impossible to put down.",
+          "Dr. Lira Vergara — the lone bio-safety auditor who refused clearance for COMPLIANCE-7. Agile, sharp, and built for navigating fallen districts.",
+      },
+      {
+        name: "Rael",
+        role: "White Space · Precision Strike",
+        price: "$7,500",
+        image: "/portrait-rael.png",
+        description:
+          "Director Rael Montoya — former head of the Civil Relief Directorate. Calculated, composed, and lethal in precision engagements.",
+      },
+      {
+        name: "Survivor",
+        role: "Tactical Survivor · Field Specialist",
+        price: "$18,000",
+        image: "/portrait-survivor.png",
+        description:
+          "Hardened wasteland specialist kitted in a shemagh, plate carrier, and tactical comms. Engineered for extended scavenging and endurance runs.",
       },
     ],
-    mutantsEyebrow: "// Mutants",
+    mutantsEyebrow: "// Mutants & Threats",
     mutantsTitle: "Meet the mutant bosses",
     mutantsDesc:
-      "Regular infected are just the warmup. Starting Round 2, four towering mutant strains stalk the open streets — each with a massive health pool, heavy smash attacks, and a huge cash bounty.",
+      "Regular infected are just the warmup. Starting Round 2, towering mutant strains unleash signature special abilities — and every 5th round, Subject 001: Apex Mutant enters with a Boss Health Bar.",
     mutants: [
       {
         name: "Mutant Brute",
-        tier: "Heavy Boss",
+        tier: "Heavy Boss · Charge",
         hp: "480 HP",
         dmg: "32 DMG",
         image: "/enemies/mutant-brute.png",
         description:
-          "Bloated, relentless, and built like a wrecking ball. Shrugs off small-arms fire and closes the gap with ground-shaking stomps.",
+          "Bloated, relentless, and built like a wrecking ball. Launches a Heavy Charge with brutal knockback and shrugs off small-arms fire.",
       },
       {
         name: "Mutant Tank",
-        tier: "Toxic Boss",
+        tier: "Toxic Boss · Acid Spit",
         hp: "500 HP",
         dmg: "34 DMG",
         image: "/enemies/mutant-tank.png",
         description:
-          "Rotting bile and reinforced hide. Takes a full mag to slow down — aim for the head or bring a sniper.",
+          "Rotting bile and reinforced hide. Spits long-range Acid projectiles that burst into lingering Toxic Cloud AoE hazards.",
       },
       {
         name: "Mutant Crusher",
-        tier: "Crimson Boss",
+        tier: "Crimson Boss · Ground Slam",
         hp: "520 HP",
         dmg: "35 DMG",
         image: "/enemies/mutant-crusher.png",
         description:
-          "Veins glowing from blue crystal overdose. Longer reach and brutal overhead smashes that punish anyone caught cornered.",
+          "Veins glowing from blue crystal overdose. Unleashes a telegraphed Ground Slam shockwave that punishes anyone caught cornered.",
       },
       {
         name: "Apex Mutant",
-        tier: "Apex Boss",
-        hp: "560 HP",
+        tier: "Subject 001 · Boss Wave",
+        hp: "560+ HP",
         dmg: "38 DMG",
         image: "/enemies/mutant-apex.png",
         description:
-          "Subject 001 from the lab. Pale, towering, and jaw-split — highest health, hardest hit, biggest bounty.",
+          "Enters every Round 5, 10, 15 with a Boss Health Bar. Combines Ground Slam and Charge, Enrages at 40% HP, and drops guaranteed Boss Loot.",
+      },
+    ],
+    extraThreats: [
+      {
+        badge: "NEW MUTANT BOSS · 480 HP · 32 DMG",
+        name: "Horror Stalker",
+        detail:
+          "A heavy nightmare mutant packing parabolic Shadow Pounce leaps with landing shockwaves, Nightmare Screech pack frenzy that buffs nearby zombies, and Necrotic Acid Spit.",
+      },
+      {
+        badge: "PACK HUNTERS · 85–110 HP",
+        name: "Grimfang Dog, Ghouls & Infected",
+        detail:
+          "Alongside Walkers and Runners (shoot their legs to turn regular zombies into slow crawlers), fast Grimfang Dogs now prowl alleys and open roads.",
       },
     ],
     worldEyebrow: "// The World",
-    worldTitle: "A Philippine city, after the fall",
+    worldTitle: "Two battlegrounds of the collapse",
     worldDesc:
-      "The outbreak started downtown and never stopped spreading. What's left is a hauntingly familiar sprawl of houses, empty streets, and a coastline nobody swims in anymore.",
-    worldCaption: "In-game: PhilippineCityScene",
+      "Deploy across the overhauled urban barangay of Lungsod ng Silangan or the foggy coastal cabins of Flooded Village — both featuring interactive doors, Supply Machines, and a 5-phase shrinking Toxic Fog.",
+    worldCaption: "Philippine City — Lungsod ng Silangan (Urban Barangay Map)",
     world: [
       {
-        name: "Philippine City",
+        name: "Philippine City (Lungsod ng Silangan)",
         detail:
-          "A handcrafted urban environment — houses, roads, and props inspired by real Philippine streets.",
+          "Overhauled Pinoy barangay with 62 grounded shanty houses, narrow eskinita alleys, sari-sari stores, sagging utility wires, and clean interactive doors.",
       },
       {
-        name: "Coastal Terrain",
+        name: "Flooded Village",
         detail:
-          "Expansive terrain meets ocean water boundaries, with trees and rocks shaping every sightline.",
+          "Foggy post-apocalyptic coastal settlement featuring wooden cabins, breakable window barricades, forest trails, and flooded shorelines.",
       },
       {
-        name: "Living Streets",
+        name: "Dynamic Cycle & Toxic Fog",
         detail:
-          "Road props and ticket machines line the streets, making the city feel lived-in — before it died.",
+          "Every match cycles through Day, Dusk, Night, and Blood Moon while surprise ambush zones and a 5-phase Toxic Safe Zone close toward a random Supply Machine.",
       },
     ],
     techEyebrow: "// Under the Hood",
-    techTitle: "Powered by modern Unity",
+    techTitle: "Powered by modern Unity 6",
     roadmapEyebrow: "// Roadmap",
     roadmapTitle: "What's coming to the reboluzyon",
     roadmapDesc:
-      "The fight isn't over — and neither is development. Here's what's next.",
+      "Alliance Mode, Silent Betrayal, Betrayed Pass, Blood Moon, 50-Tier Battle Pass, and 3D Gun Skins are now live. Here is what comes next.",
     inDevelopment: [
       {
-        title: "Friendly Fire",
-        badge: "In Development",
+        title: "Directorate Enforcer Vaults",
+        badge: "Up Next",
         description:
-          "Squad battles get real. Optional friendly damage means stray bullets hit allies — toggle it on when your squad wants hardcore rules, or keep it off for casual runs.",
+          "Sealed CRD supply vaults guarded by mutated bio-containment commanders holding high-tier gear and classified lore dossiers.",
       },
       {
-        title: "Betrayal System",
-        badge: "In Development",
+        title: "Seasonal Events & Remote Drops",
+        badge: "Ongoing",
         description:
-          "Trust is temporary. Even after forming an alliance and disabling friendly fire, any player can cancel the pact and turn on their squad mid-fight. In the apocalypse, nothing is forever.",
+          "Rotating 7-day exclusive remote operatives (such as Batik), new Battle Pass seasons, and zero-patch Cloudflare R2 content drops.",
       },
     ],
     horizonEyebrow: "// On the Horizon",
     onTheHorizon: [
       {
-        title: "Corrupt Elite Bosses",
-        description:
-          "Mutated former officials turned mini-bosses, hoarding stolen loot inside government buildings. Kill them to take back what was ours.",
-      },
-      {
         title: "Faction Standing",
         description:
-          "Rebels vs. Gov't Remnants. Liberating districts shifts control of the map and unlocks safe routes, vendors, and reinforcements.",
+          "Rebels vs. CRD Remnants. Liberating districts shifts control of the map and unlocks safe routes, vendors, and reinforcements.",
       },
       {
         title: "Jeepney War-Rig",
@@ -520,27 +615,35 @@ const content = {
         description:
           "Capture broadcast towers to reveal map intel, jam enemy comms, or rally NPC survivors to the reboluzyon.",
       },
+      {
+        title: "Expanded Story Campaign",
+        description:
+          "Follow Dr. Lira's encrypted signal across new sectors of the Republic of Luzania to expose Project Rice.",
+      },
     ],
     downloadEyebrow: "// Download",
     downloadTitle: "Get REBOLUZYON for Windows",
     downloadDesc:
-      "Free to play · Version 0.1.3. Pick your installer — the download starts instantly, no itch.io redirect needed.",
+      "Free to play · Version 0.1.23. Pick your download — starts instantly with no itch.io redirect, and future patches update right inside the game.",
     recommended: "RECOMMENDED",
     portable: "PORTABLE",
-    exeDesc: "One-click installer — sets up the game and shortcuts for you.",
+    exeSize: "~231 MB",
+    zipSize: "PORTABLE ZIP",
+    exeDesc:
+      "One-click installer — sets up the game, shortcuts, and signed in-place auto-updater.",
     exeAction: "↓ Download installer",
     zipDesc:
       "Portable build — extract anywhere and run, no install required.",
     zipAction: "↓ Download zip",
     sysReqEyebrow: "// System Requirements",
     sysReqNote:
-      "Integrated graphics (Intel Iris Xe / Radeon Vega) can run the game on Low — the zombie AI is object-pooled and throttled, so the GPU is usually the bottleneck. Plug in your laptop for full GPU clocks.",
+      "Integrated graphics (Intel Iris Xe / Radeon Vega) can run the game on Low — zombie AI is object-pooled and city sectors are spatially culled. Plug in your laptop for full GPU clocks.",
     itchPrefix: "Serving files directly from ",
     itchSuffix: " — follow the dev, rate the game, leave feedback.",
     ctaTitle1: "Ready to ",
     ctaTitle2: "survive",
     ctaDesc:
-      "The horde doesn't wait. Grab your gear, check your corners, and see how many rounds you can last.",
+      "The horde doesn't wait. Pick your operative, watch your allies, and see how many Blood Moons you can last.",
     ctaBtn: "Download REBOLUZYON",
   },
 } as const;
@@ -548,10 +651,12 @@ const content = {
 const tech = [
   "Unity 6",
   "Universal Render Pipeline",
-  "NavMesh AI Pathfinding",
-  "Input System",
-  "Animator + Mixamo Rigs",
-  "Object Pooling",
+  "Netcode for GameObjects",
+  "Vivox Voice Chat",
+  "Unity Gaming Services",
+  "NavMesh AI & Animation Rigging",
+  "Custom URP VIP Aura Shaders",
+  "HDiffPatch Auto-Updater",
 ];
 
 const systemRequirements = [
@@ -728,7 +833,7 @@ export function HomeContent() {
                   <div className="overflow-hidden rounded-xl border border-border">
                     <Image
                       src="/story-deadbody.jpg"
-                      alt="A dead soldier slumped against a wall in a ruined Philippine street"
+                      alt="A dead soldier slumped against a wall in a ruined coastal city street"
                       width={1376}
                       height={768}
                       className="w-full object-cover"
@@ -742,7 +847,7 @@ export function HomeContent() {
                   <div className="overflow-hidden rounded-xl border border-border">
                     <Image
                       src="/story-deadbody-2.jpg"
-                      alt="A dead soldier near a burning jeepney in an abandoned Philippine city"
+                      alt="A dead soldier near a burning jeepney in the abandoned city of Lungsod ng Silangan"
                       width={1376}
                       height={768}
                       className="w-full object-cover"
@@ -775,7 +880,7 @@ export function HomeContent() {
                     </span>
                     {t.dossierP2b}
                     <span className="font-semibold text-foreground">
-                      Pangulong BonBonZ
+                      Director Rael Montoya
                     </span>
                     {t.dossierP2c}
                     <span className="font-semibold text-foreground">
@@ -789,11 +894,14 @@ export function HomeContent() {
                   <p>
                     {t.dossierP3a}
                     <span className="font-semibold text-foreground">
-                      VP Sarita
+                      Dr. Lira Vergara
                     </span>
                     {t.dossierP3b}
-                    <span className="font-semibold text-ember">Pilo</span>
+                    <span className="font-semibold text-ember">Kael Vergara</span>
                     {t.dossierP3c}
+                  </p>
+                  <p className="font-mono text-xs text-muted/80">
+                    {t.dossierDisclaimer}
                   </p>
                   <p className="pt-2 font-mono text-lg font-bold tracking-wide text-ember text-glow sm:text-xl">
                     {t.dossierEnd}
@@ -830,7 +938,7 @@ export function HomeContent() {
           {t.modes.map((m, i) => (
             <article
               key={m.title}
-              data-aos={i === 0 ? "fade-right" : "fade-left"}
+              data-aos={i % 2 === 0 ? "fade-right" : "fade-left"}
             >
               <div className="card-zoom relative overflow-hidden rounded-xl border border-border">
                 <Image
@@ -840,7 +948,7 @@ export function HomeContent() {
                   height={768}
                   className="zoom-img aspect-[16/9] w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6">
                   <h3 className="text-xl font-semibold sm:text-2xl">
                     {m.title}
@@ -893,7 +1001,7 @@ export function HomeContent() {
         </div>
       </section>
 
-      {/* Survivors */}
+      {/* Survivors / Playable Operatives */}
       <section
         id="survivors"
         className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28"
@@ -908,15 +1016,16 @@ export function HomeContent() {
           <p className="mt-4 text-muted">{t.survivorsDesc}</p>
         </div>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <div className="mt-12 flex flex-wrap justify-center gap-4 lg:gap-6">
           {t.survivors.map((s, i) => (
             <article
               key={s.name}
               data-aos="fade-up"
-              data-aos-delay={i * 100}
+              data-aos-delay={i * 80}
+              className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-1rem)]"
             >
               <div className="card card-zoom h-full overflow-hidden rounded-xl border border-border bg-surface">
-                <div className="overflow-hidden">
+                <div className="relative overflow-hidden">
                   <Image
                     src={s.image}
                     alt={`${s.name} portrait`}
@@ -924,6 +1033,9 @@ export function HomeContent() {
                     height={512}
                     className="zoom-img aspect-square w-full object-cover"
                   />
+                  <span className="absolute right-3 top-3 rounded border border-ember/40 bg-black/75 px-2.5 py-0.5 font-mono text-[11px] font-bold text-ember backdrop-blur-sm">
+                    {s.price}
+                  </span>
                 </div>
                 <div className="p-5">
                   <p className="font-mono text-xs tracking-widest text-ember uppercase">
@@ -993,6 +1105,23 @@ export function HomeContent() {
             </article>
           ))}
         </div>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-2 lg:gap-6">
+          {t.extraThreats.map((th, i) => (
+            <div
+              key={th.name}
+              data-aos="fade-up"
+              data-aos-delay={i * 90}
+              className="rounded-xl border border-blood/35 bg-blood/5 p-5"
+            >
+              <p className="font-mono text-[11px] font-bold tracking-widest text-blood uppercase">
+                {th.badge}
+              </p>
+              <h3 className="mt-1.5 text-base font-semibold">{th.name}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted">{th.detail}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* The World */}
@@ -1013,10 +1142,10 @@ export function HomeContent() {
               <div className="mt-8 overflow-hidden rounded-xl border border-border">
                 <Image
                   src="/map-philippine-city.png"
-                  alt="Philippine City in-game map"
-                  width={800}
-                  height={374}
-                  className="w-full object-cover"
+                  alt="Philippine City — Lungsod ng Silangan urban barangay map"
+                  width={1344}
+                  height={756}
+                  className="aspect-video w-full object-cover"
                 />
               </div>
               <p className="mt-2 font-mono text-xs text-muted">
@@ -1154,7 +1283,7 @@ export function HomeContent() {
                 <span className="rounded-full bg-ember px-3 py-1 font-mono text-xs font-bold text-black">
                   {t.recommended}
                 </span>
-                <span className="font-mono text-xs text-muted">634 MB</span>
+                <span className="font-mono text-xs text-muted">{t.exeSize}</span>
               </div>
               <h3 className="card-title mt-4 text-lg font-semibold">
                 ReboluZyonSetup.exe
@@ -1175,7 +1304,7 @@ export function HomeContent() {
                 <span className="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted">
                   {t.portable}
                 </span>
-                <span className="font-mono text-xs text-muted">746 MB</span>
+                <span className="font-mono text-xs text-muted">{t.zipSize}</span>
               </div>
               <h3 className="card-title mt-4 text-lg font-semibold">
                 zombiegame-windows.zip
