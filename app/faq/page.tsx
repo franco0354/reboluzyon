@@ -15,8 +15,8 @@ const faqs: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         From the <Link href="/#download" className="text-ember hover:underline">Download section</Link>{" "}
-        on this site — pick the installer (ReboluZyonSetup.exe, ~634 MB) or the
-        portable zip (~746 MB). Both pull the files straight from our{" "}
+        on this site — grab the Windows installer (ReboluZyonSetup.exe, ~231 MB)
+        or the portable zip straight from our{" "}
         <a
           href="https://franco0354.itch.io/reboluzyon"
           target="_blank"
@@ -25,7 +25,8 @@ const faqs: { q: string; a: React.ReactNode }[] = [
         >
           itch.io page
         </a>
-        .
+        . Once installed, the built-in signed in-game auto-updater keeps your
+        build up to date automatically.
       </>
     ),
   },
@@ -39,7 +40,7 @@ const faqs: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "What game modes are there?",
-    a: "Wave Survival — hold out against escalating rounds of the undead — and Battle Royale, where rival survivors are hunting too. Check the Docs for the full field manual.",
+    a: "Four modes across two maps (Lungsod ng Silangan and Flooded Village): Wave Survival against escalating hordes & Blood Moon nights, offline AI Battle Royale, Online Multiplayer (Solo, Duo, and Alliance Mode up to 8 players with Vivox voice chat), and Practice Range. Check the Docs for the full field manual.",
   },
   {
     q: "Do I need an account to play?",
@@ -47,7 +48,7 @@ const faqs: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "Where is my progress saved?",
-    a: "Your profile — coins, unlocks, rank, match history, and settings — is cloud-saved through Unity Gaming Services, so it follows you across devices.",
+    a: "Your profile — coins, operative & skin unlocks, weapon upgrades, 50-tier Battle Pass progress, rank, match history, and settings — is cloud-saved through Unity Gaming Services and Supabase, so it follows you across devices.",
   },
   {
     q: "How do I delete my account and data?",

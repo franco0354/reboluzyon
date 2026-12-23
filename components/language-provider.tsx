@@ -2,9 +2,9 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
-  useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -21,29 +21,48 @@ const LanguageContext = createContext<LanguageContextValue>({
 });
 
 const STORAGE_KEY = "reboluzyon-lang";
+const LANG_EVENT = "reboluzyon-lang-change";
+
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(LANG_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(LANG_EVENT, callback);
+  };
+}
+
+function getClientSnapshot(): Lang {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === "en" || saved === "fil") {
+      return saved;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return "fil";
+}
+
+function getServerSnapshot(): Lang {
+  return "fil";
+}
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("fil");
+  const lang = useSyncExternalStore(
+    subscribe,
+    getClientSnapshot,
+    getServerSnapshot
+  );
 
-  useEffect(() => {
+  const setLang = useCallback((next: Lang) => {
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "en" || saved === "fil") {
-        setLangState(saved);
-      }
+      window.localStorage.setItem(STORAGE_KEY, next);
+      window.dispatchEvent(new Event(LANG_EVENT));
     } catch {
       // Ignore storage errors
     }
   }, []);
-
-  const setLang = (next: Lang) => {
-    setLangState(next);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Ignore storage errors
-    }
-  };
 
   return (
     <LanguageContext.Provider value={{ lang, setLang }}>

@@ -2,22 +2,22 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useLanguage, type Lang } from "@/components/language-provider";
+import { useLanguage } from "@/components/language-provider";
 
 const copy = {
   fil: {
     eyebrow: "// Classified Dossier · Case File: Proyekto Bigas",
     heroTitle1: "Hindi ang virus ang",
-    heroTitle2: "pumatay sa bayan.",
+    heroTitle2: "pumatay sa lungsod.",
     heroLead:
-      "Bago nagkaroon ng mga zombie, matagal nang nahaharap ang Pilipinas sa matinding korapsyon, mga lihim na kasunduan sa labas ng bansa, at ayudang ginamit para patahimikin ang taumbayan. Ito ang buong kwento ng pagbagsak ng Pilipinas noong 2036.",
+      "Bago nagkaroon ng mga zombie, matagal nang kontrolado ng Luzania Civil Relief Directorate (CRD) ang rasyon, mga lihim na kontrata sa Helios Bio-Logistics, at ayudang ginamit para patahimikin ang mga distrito. Ito ang kathang-isip na kwento ng pagbagsak ng Lungsod ng Silangan noong 2036.",
     disclaimer:
-      "Kathang-isip lamang. Lahat ng tauhan, ahensya, at pangyayari ay likha para sa laro.",
+      "KATHANG-ISIP LAMANG: Lahat ng tauhan, korporasyon, ahensya, bansa (Republika ng Luzania), at pangyayari sa REBOLUZYON ay imbento para sa laro. Anumang pagkakahawig sa totoong tao, pamahalaan, o pangyayari ay nagkataon lamang.",
     toc: [
       { href: "#characters", label: "Mga Tauhan" },
-      { href: "#deal", label: "Ang Kasunduan" },
-      { href: "#sarita", label: "Si Sarita & Pilo" },
-      { href: "#corruption", label: "Korapsyon & Ayuda" },
+      { href: "#deal", label: "Ang Kontrata" },
+      { href: "#whistleblower", label: "Si Lira & Kael" },
+      { href: "#corruption", label: "Ang Direktorado & Ayuda" },
       { href: "#proyekto-bigas", label: "Proyektong Bigas" },
       { href: "#outbreak", label: "Ang Outbreak" },
       { href: "#timeline", label: "Day 0 – Day 7" },
@@ -27,147 +27,147 @@ const copy = {
     sec1Eyebrow: "// Section 01",
     sec1Title: "Mga Pangunahing Tauhan",
     sec1Desc:
-      "Tatlong pangalan sa gitna ng pagbagsak — ang pumirma sa kasunduan, ang naglakas-loob tumutol, at ang sundalong naghahanap ng katotohanan.",
+      "Tatlong pangalan sa gitna ng pagbagsak ng Lungsod ng Silangan — ang direktor na pumirma sa kontrata, ang siyentipikong tumutol, at ang trooper na naghahanap ng katotohanan.",
     keyCharacters: [
       {
-        name: "Pangulong BonBonZ",
-        role: "Pangulo ng Pilipinas",
-        tag: "Palasyo · Pilot Program",
+        name: "Director Rael Montoya",
+        role: "Pinuno · Luzania Civil Relief Directorate (CRD)",
+        tag: "Citadel · Playable Operative",
         accent: "text-blood",
         border: "border-blood/40",
         detail:
-          "Pumirma sa lihim na kasunduan kasama ang US kapalit ng bilyun-bilyong dolyar na 'development aid', bagong sandata, at proteksyon sa pulitika. Ginamit ang Proyektong Bigas para patahimikin ang galit ng bayan.",
+          "Pumirma sa lihim na kontrata kasama ang Helios Bio-Logistics kapalit ng bilyun-bilyong kredito, bagong armored gear, at monopolyo sa supply chain. Ginamit ang Proyektong Bigas para patahimikin ang mga distrito.",
       },
       {
-        name: "VP Sarita",
-        role: "Pangalawang Pangulo",
-        tag: "Ang Tumutol · Nawawala",
+        name: "Dr. Lira Vergara",
+        role: "Chief Bio-Safety Auditor · CRD",
+        tag: "Ang Tumutol · Playable Operative",
         accent: "text-ember",
         border: "border-ember/40",
         detail:
-          "Tanging opisyal na nagbasa ng buong kasunduan at tumangging pumirma sa 'mass distribution protocol'. Pinahiya, binawasan ng pondo, at pinagbintangan — bago nagpadala ng naka-encrypt na mensahe kay Pilo.",
+          "Tanging biochemist na nagbasa ng buong annex ng kontrata at tumangging magbigay ng safety clearance sa 'mass distribution protocol'. Tinanggalan ng lisensya at pinagbintangan ng sabotahe — bago nagpadala ng naka-encrypt na distress signal kay Kael.",
       },
       {
-        name: "Pilo (Soldier)",
-        role: "Ang Bida · Dating Sundalo",
-        tag: "Playable Survivor",
+        name: "Kael Vergara",
+        role: "Ang Bida · Dating Rescue Trooper",
+        tag: "Frontline Sentinel · Playable Operative",
         accent: "text-foreground",
         border: "border-border",
         detail:
-          "Kapatid ni Sarita na umalis sa serbisyo matapos tumanggi sa utos na nagpahamak sa mga sibilyan. Hindi kumain ng ayuda dahil sa pagiging maingat. Ngayon, hinahanap niya si Sarita at ang buong katotohanan.",
+          "Kapatid ni Dr. Lira na umalis sa CRD Security Corps matapos tumangging iwan ang isang quarantine district. Nakaligtas dahil sealed MRE rations lang ang kinain niya. Ngayon, hinahanap niya si Lira at ang buong katotohanan.",
       },
     ],
     sec2Eyebrow: "// Section 02 · 2031–2033",
-    sec2Title: "Ang Kasunduan at mga Krimen na Hindi Naparusahan",
+    sec2Title: "Ang Lihim na Kontrata at mga Insidenteng Tinakpan",
     sec2P1:
-      "Matapos ang sunod-sunod na gyera sa Silangang Europa, Gitnang Silangan, at Pasipiko, nauubusan na ng pondo at sundalo ang Estados Unidos. Pero may bago silang armas na hindi nangangailangan ng baril: ang ",
+      "Matapos ang sunod-sunod na krisis sa pagkain at enerhiya sa rehiyon, lumakas ang pribadong biotech conglomerate na Helios Bio-Logistics. Sa likod ng kanilang medical supply chain, may lihim silang armas na hindi nangangailangan ng bala: ang ",
     sec2P2a:
-      "Dinisenyo ito para pahinain ang pagtutol at pamanhirin ang galit ng tao. Sa laboratoryo, maayos ang resulta. Pero sa mga bilanggo ng digmaan, pumalpak ito — sa ilan, ",
+      "Dinisenyo ito para pahinain ang pagtutol at pamanhirin ang galit ng mga populasyon. Sa lab, maayos ang resulta. Pero sa kanilang mga offshore containment barge, pumalpak ito — sa ilan, ",
     sec2P2Highlight: "hindi pagkamanhid kundi matinding gutom",
     sec2P2b: " ang lumabas.",
     sec2P3a:
-      "Ayaw itapon ng mga siyentipiko ang proyekto dahil sa laki ng ginastos. Naghanap sila ng bansang may mahinang bantay at pangulong kayang bilhin. Dumating ang alok kay ",
-    sec2P3Highlight: "Pangulong BonBonZ",
+      "Ayaw itapon ng Helios Corp ang bilyun-bilyong ginastos sa proyekto. Naghanap sila ng emergency authority na madaling kontrolin. Dumating ang alok kay ",
+    sec2P3Highlight: "Director Rael Montoya",
     sec2P3b:
-      ': bilyun-bilyong dolyar na "development aid," bagong sandata, at proteksyon sa pulitika kapalit ng isang buong bansang "Pilot Program."',
+      ': bilyun-bilyong kredito para sa "infrastructure stabilization," bagong armored gear, at monopolyo sa rasyon kapalit ng isang buong bansang "Pilot Program."',
     dossierCaption: "Leaked file — COMPLIANCE-7 Pilot Program Memorandum",
-    usCrimesTitle: "Mga Krimeng Nakalusot Noon",
-    usCrimes: [
-      "Isang dayuhang sundalo ang pumatay sa isang babae sa Subic — ilang buwan lang nakulong sa loob pa ng sariling base.",
-      "Sa Mindanao, may 'joint training' na nauwi sa pagkamatay ng mga sibilyan, pero tinawag lang na 'collateral incident'.",
-      "Mga barkong nagtapon ng basura at kemikal sa karagatan ng Pilipinas nang walang nanagot.",
-      "Mga anak ng sundalo na iniwan at hindi kailanman kinilala.",
+    heliosIncidentsTitle: "Mga Insidenteng Tinakpan ng Helios Corp",
+    heliosIncidents: [
+      "Sa Offshore Research Zone 4, isang containment breach sa biolab ang sinelyuhan at tinawag lang na 'industrial gas leak.'",
+      "Sa Puerto Verde, may private security convoy na nagdulot ng pagkawala ng mga mangingisda — ibinaon bilang 'maritime incident.'",
+      "Mga cargo tanker ng Helios ang nagtapon ng chemical runoff malapit sa baybayin ng Luzania nang walang nanagot.",
+      "Mga bodega technician na nagreklamo sa kakaibang amoy ng bigas ay biglang tinanggal at nawala sa rekord.",
     ],
-    usCrimesFooter:
-      'Kaya nang tumagas ang dokumento ng Pilot Program, walang naniwala. Sagot ng Palasyo: "Fake news po iyan."',
+    heliosIncidentsFooter:
+      'Kaya nang tumagas ang dokumento ng Pilot Program, mabilis itong itinanggi ng broadcast tower ng Citadel: "Walang batayan at pawang paninira sa rasyon."',
     sec3Eyebrow: "// Section 03",
-    sec3Title: "Si Sarita, ang Nag-iisang Tumutol",
+    sec3Title: "Si Dr. Lira Vergara, ang Nag-iisang Tumutol",
     sec3Intro:
-      'Si VP Sarita ay nasa gitna ng gabinete — hindi buong kaaway at hindi buong kakampi. Siya lang ang nagbasa ng buong kasunduan at tumangging pumirma sa "mass distribution protocol."',
-    saritaQuote: '"Hindi gamot ang hindi mo masasabi kung ano ang laman."',
-    saritaAttacksTitle: "Paninira — Hindi Pisikal, Kundi Sa Publiko",
-    saritaAttacks: [
-      "Naglabas ang Palasyo ng ulat na may 'ghost projects' daw sa opisina niya.",
-      "Pinalabas sa balita na hindi niya kayang pamahalaan ang sarili niyang departamento.",
-      "Ininterbyu ang mga dating kasamahan at pinasalita laban sa kanya sa harap ng kamera.",
-      "Binawasan ang pondo ng opisina niya at pinahiya siya sa harap ng buong gabinete.",
-      "Kapag nagtatanong siya sa Ayuda Program, ang sagot ng pangulo: 'Ma'am, baka naman may personal po kayong interes?'",
+      'Si Dr. Lira Vergara ay independent biochemist na kinuha ng CRD para suriin ang kaligtasan ng emergency rations. Siya lang ang nagbasa ng buong kontrata at tumangging maglabas ng clearance sa "mass distribution protocol."',
+    liraQuote: '"Hindi gamot ang hindi mo masasabi kung ano ang laman."',
+    liraAttacksTitle: "Pagpapatahimik — Sa Papel at Sa Broadcast",
+    liraAttacks: [
+      "Pinawalang-bisa ng Direktorado ang kanyang lisensya at inakusahan siya ng 'sabotage ng emergency supply.'",
+      "Pinutol ang pondo at akses ng kanyang laboratoryo sa lahat ng distrito.",
+      "Pinilit ang mga dating kasamahan niyang maglabas ng scripted na pahayag na 'depektibo' ang kanyang mga lab test.",
+      "Hinarang ang lahat ng ulat niya sa state broadcast network at nilagyan ng seal ang kanyang opisina.",
+      "Kapag nagtatanong siya sa Ayuda Program, ang sagot ni Montoya: 'Doktora, mas mahalaga ang kaayusan kaysa sa haka-haka.'",
     ],
-    piloEyebrow: "// Ang Mensahe Kay Pilo",
-    piloTitle: "Ang Kapatid na Tumalikod sa Pulitika",
-    piloP1:
-      "Si Pilo ay dating sundalo na umalis sa serbisyo matapos tumanggi sa isang utos na nagpahamak sa mga sibilyan. Namuhay siyang tahimik, malayo sa pulitika.",
-    piloP2:
-      "Hindi niya kinain ang ayuda — hindi dahil alam niya ang lason, kundi dahil sadyang maingat siya. Iyon ang tanging dahilan kung bakit buhay pa siya nang bumagsak ang lungsod.",
-    piloP3a:
-      "Sa mga huling oras bago maputol ang komunikasyon, nagpadala si Sarita ng isang naka-encrypt na mensahe sa kanya. Mula noon, iisa na lang ang misyon ni Pilo: ",
-    piloP3Highlight:
-      "hanapin si Sarita bago maunahan ng mga tauhan ng pangulo, at ilabas ang buong katotohanan.",
+    kaelEyebrow: "// Ang Mensahe Kay Kael",
+    kaelTitle: "Ang Trooper na Umalis sa Security Corps",
+    kaelP1:
+      "Si Kael Vergara ay dating coastal rescue at tactical trooper na umalis sa CRD Security Corps matapos tumanggi sa utos na iwan ang isang quarantine district na puno ng sibilyan. Namuhay siyang tahimik sa baybayin ng Distrito Tres.",
+    kaelP2:
+      "Hindi niya kinain ang rasyon ng CRD — hindi dahil alam niya ang lason, kundi dahil sealed MRE rations ang baon niya at sanay siyang hindi magtiwala sa Direktorado. Iyon ang dahilan kung bakit buhay pa siya nang bumagsak ang lungsod.",
+    kaelP3a:
+      "Sa mga huling oras bago maputol ang komunikasyon, nagpadala si Dr. Lira ng naka-encrypt na distress signal sa kanya. Mula noon, iisa na lang ang misyon ni Kael: ",
+    kaelP3Highlight:
+      "hanapin si Dr. Lira bago maunahan ng mga enforcer ng Direktorado, at ilabas ang buong katotohanan.",
     sec4Eyebrow: "// Section 04 · 2031–2035",
-    sec4Title: "Korapsyon at ang Ayudang Pantakip",
+    sec4Title: "Ang Monopolyo ng Direktorado at Ayudang Pantakip",
     sec4Desc:
-      "Bago pa dumating ang compound mula sa US, bulok na ang sistema. Tuwing may eskandalo, nagbabato ang Palasyo ng ayuda para mawala sa headline ang nakawan — hanggang sa hindi na ito gumana.",
+      "Bago pa dumating ang compound mula sa Helios Corp, hawak na ng Direktorado ang bawat rasyon sa Republika ng Luzania. Tuwing may protesta, nagbabato ang Citadel ng emergency relief drop para mawala ang galit — hanggang sa hindi na ito gumana.",
     corruptionActs: [
       {
-        title: "Ghost Flood Control & Kalsada",
+        title: "Sirang Dike & Imprastraktura",
         detail:
-          "Nabayaran na ng bilyun-bilyon, pero nananatiling baha ang mga barangay at putik ang mga daan.",
+          "Kinokolekta ang emergency levy sa bawat distrito, pero nananatiling lubog sa baha ang mga kalsada at sira ang mga tulay.",
       },
       {
-        title: "Ghost Projects & Beneficiaries",
+        title: "Shell Quarantine Clinics",
         detail:
-          "Mga paaralan, tulay, at pangalan ng tao na nasa papel lang para maibulsa ang pondo.",
+          "Mga pasilidad na nakalista sa ledger ng CRD pero walang gamot at ginagamit lang para maglabas ng pekeng health report.",
       },
       {
-        title: "Kickback sa Kontratista",
+        title: "Monopolyo sa Supply Contracts",
         detail:
-          "Mga kaalyado at kamag-anak ang nananalo sa bidding, habang pinaghahatian ang pondo.",
+          "Tanging mga kompanyang kaalyado ng Citadel at Helios ang pinapayagang mag-angkat ng pagkain at gamot.",
       },
       {
-        title: "Pekeng Bigas & Expired na Gamot",
+        title: "Adulterated Grain & Expired Rations",
         detail:
-          "Mga bodegang puno ng sako na kalahati ay buhangin, at gamot na lampas na sa expiry.",
+          "Mga bodegang puno ng sako ng bigas na may halo at mga tabletang lampas na sa petsa ng bisa.",
       },
       {
-        title: "Vote Buying & Political Dynasty",
+        title: "Mandatory Ration Cards",
         detail:
-          "Sobre sa araw ng halalan at iisang pamilya mula mayor hanggang senador, kaya walang makakasuhan.",
+          "Walang makakabili sa palengke nang walang CRD barcode — kaya nakatali ang buong populasyon sa rasyon ng Direktorado.",
       },
       {
-        title: "Confidential Funds",
+        title: "Redacted Bio-Safety Audits",
         detail:
-          "Milyun-milyong pisong lihim na pondo na ginagastos nang walang malinaw na resibo.",
+          "Bilyun-bilyong pondo ng emergency relief na walang independent audit at nakatago sa ilalim ng 'emergency security.'",
       },
     ],
-    coverupCol1: "Eskandalo",
-    coverupCol2: "Ibinabatong Ayuda (Pantakip)",
+    coverupCol1: "Krisis / Reklamo",
+    coverupCol2: "Ibinabatong Rasyon (Pantakip)",
     coverupTable: [
       {
-        scandal: "Nabunyag ang ghost flood control",
-        ayuda: '"Ayuda para sa mga binaha"',
+        scandal: "Baha at sirang drainage sa mga distrito",
+        ayuda: '"Emergency Flood Ration Packs"',
       },
       {
-        scandal: "Nahuli ang kontratistang kaalyado",
-        ayuda: '"Libreng bigas sa 4Ps"',
+        scandal: "Nabunyag ang mga shell clinic sa ledger",
+        ayuda: '"Libreng sako ng bigas sa bawat baranggay"',
       },
       {
-        scandal: "Nag-viral ang resibo ng confidential funds",
-        ayuda: '"Cash assistance para sa mahihirap"',
+        scandal: "Tumagas ang redacted audit report",
+        ayuda: '"Special District Voucher Release"',
       },
       {
-        scandal: "Nagkaroon ng malakihang protesta",
-        ayuda: '"Pamasko ng pangulo"',
+        scandal: "Lumaki ang martsa ng mga manggagawa",
+        ayuda: '"Directorate Unity Food Drive"',
       },
     ],
     turningPointLabel: "2034 Turning Point · ",
     turningPointText:
-      "Nang hindi na kayang takpan ng ordinaryong ayuda ang galit ng bayan — lalo na nang lumabas ang mga whistleblower at luxury assets ng mga opisyal — tinanggap ng Palasyo ang alok ng US: huwag nang itago ang nakaw, kundi ",
+      "Nang hindi na kayang patahimikin ng ordinaryong rasyon ang mga distrito — lalo na nang lumabas ang mga drone photo ng luxury bunkers ng Citadel at nagsalita ang mga bodega technician — tinanggap ni Montoya ang alok ng Helios Corp: huwag nang itago ang mga mali, kundi ",
     turningPointHighlight: "alisin mismo ang kakayahan ng tao na magalit.",
     sec5Eyebrow: "// Section 05 · Q3 2035",
     sec5Title: 'Proyektong Bigas: "Ayuda Para sa Bayan"',
     sec5Desc:
-      "Pumila ang mga tao sa init ng araw para sa libreng kahon. May mga nakapansin na kakaiba ang lasa at amoy ng bigas, pero kapag libre, kinakain. Sa loob ng ilang buwan, tumahimik ang mga rally at dumami ang nakatulala sa kalsada.",
-    ayudaCol1: "Laman ng Ayuda",
+      "Pumila ang mga residente ng Lungsod ng Silangan sa init ng araw para sa libreng kahon. May mga nakapansin na kakaiba ang lasa at amoy ng bigas, pero kapag gutom at libre, kinakain. Sa loob ng ilang buwan, tumahimik ang mga protesta at dumami ang nakatulala sa kalsada.",
+    ayudaCol1: "Laman ng Rasyon",
     ayudaCol2: "Totoong Sangkap",
     ayudaContents: [
       {
@@ -179,59 +179,59 @@ const copy = {
         truth: "Nakahalo ang compound sa loob ng tableta",
       },
       {
-        item: '"Libreng gamot sa rehab"',
+        item: '"Libreng gamot pang-kalma"',
         truth:
-          "Dinagdagan ng blue crystal — bagong droga na mas mabilis magpasunod at mas mabilis magpa-adik",
+          "Dinagdagan ng blue crystal — synthetic stimulant na mas mabilis magpasunod at mas mabilis magpa-adik",
       },
       {
         item: "De-lata at noodles",
         truth: "May bakas ng COMPLIANCE-7 sa mga pampalasa",
       },
     ],
-    ayudaCaption: "Barangay distribution stockpile — Ayuda Batch #00417",
+    ayudaCaption: "District depot stockpile — Ration Batch #00417",
     earlyEffectsTitle: "Senyales ng Unang Epekto",
     earlyEffects: [
-      "Biglang tumahimik ang mga protesta sa lungsod.",
-      "Hindi na nagagalit ang mga tao sa balita.",
+      "Biglang tumahimik ang mga protesta sa mga distrito.",
+      "Nawalan ng reaksyon ang mga tao sa mga ulat ng pagkawala ng supply.",
       'Dumami ang mga nakatulala sa kalsada at naghahanap ng "gamot" tuwing hatinggabi.',
-      'Sa Washington, "Successful Pilot" ang ulat; sa Malacañang, dumating ang bagong armas.',
+      'Sa headquarters ng Helios, "Successful Pilot" ang ulat; sa Citadel, dumating ang bagong shipment ng armored riot gear.',
     ],
     outbreakCaption:
-      "First wave — Metro Manila street sector, 40 minutes after Patient Zero",
+      "First wave — Lungsod ng Silangan street sector, 40 minutes after Patient Zero",
     sec6Eyebrow: "// Section 06 · Ang Lambat na Nagbutas",
-    sec6Title: "Nang Mag-overdose ang Bayan",
+    sec6Title: "Nang Mag-overdose ang mga Distrito",
     sec6P1a:
-      "Hindi nila inasahan na iba-iba ang reaksyon ng katawan. Sa ikalawang taon, naipon sa dugo ang compound. Ang mga umabot sa overdose ng ",
+      "Hindi nila inasahan na iba-iba ang reaksyon ng katawan ng tao. Sa ikalawang taon, naipon sa dugo ang compound. Ang mga umabot sa overdose ng ",
     sec6P1Highlight: "blue crystal",
     sec6P1b:
       " ang unang nagbago: 42°C na lagnat, nanigas na panga, namuting mata, at gutom na hindi napapawi.",
     sec6P2a: "Ang unang naitalang kaso ay si ",
     sec6P2Highlight1: "Mang Berting",
     sec6P2b:
-      ", 54 anyos na tricycle driver sa Tondo. Namatay siya sa gitna ng pila ng ayuda — at ",
+      ", 54 anyos na tricycle driver sa Distrito Tres. Bumagsak siya sa gitna ng pila ng rasyon — at ",
     sec6P2Highlight2: "bumangon makalipas ang apatnapung minuto",
     sec6P2c:
       ". Isang gabi lang ang kinailangan para kumalat sa buong lungsod.",
     sec6Footer:
-      'Opisyal na ulat ng gobyerno noong unang gabi: "Riot-related deaths."',
+      'Opisyal na ulat ng Direktorado noong unang gabi: "Isolated unrest incidents."',
     sec7Eyebrow: "// Section 07 · Ang Pagbagsak",
     sec7Title: "Pitong Araw: Day 0 – Day 7",
     sec7Desc:
-      "Mula sa mga unang putol na livestream hanggang sa paglikas ng pangulo at pag-iwan sa buong bansa.",
+      "Mula sa mga unang putol na livestream hanggang sa paglikas ni Director Montoya at pag-iwan sa Lungsod ng Silangan.",
     timeline: [
       {
         day: "DAY 0",
         title: "Mga Unang Ulat",
         detail:
-          "Sunod-sunod na ulat ng 'mga lasing na nanggugulo' sa Maynila, Cebu, at Davao. Pinutol ng gobyerno ang mga live video sa social media.",
+          "Sunod-sunod na ulat ng 'mga nagwawalang sibilyan' sa Lungsod ng Silangan, Puerto Verde, at Bayan ng Sur. Pinutol ng CRD ang lahat ng cellular at livestream tower.",
         image: "/story-day0.jpg",
-        caption: "Signal lost — live streams cut across Metro Manila, day 0",
+        caption: "Signal lost — live streams cut across Lungsod ng Silangan, day 0",
       },
       {
         day: "DAY 1",
         title: "Evacuation Route Alpha",
         detail:
-          "Ipinag-utos ang evacuation, pero nakasara ang tulay. Nasunog ang isang jeepney sa EDSA at humarang sa dalawang linya — dito kuha ang unang recovered photo.",
+          "Ipinag-utos ang evacuation, pero nakasara ang pangunahing tulay. Nasunog ang isang jeepney sa Avenida Norte at humarang sa dalawang linya — dito kuha ang unang recovered photo.",
         image: "/story-deadbody-2.jpg",
         caption: "Recovered photo — evacuation route, day 1",
       },
@@ -239,40 +239,40 @@ const copy = {
         day: "DAY 2",
         title: "Pagtakas at Pagsisi",
         detail:
-          "Nagpahayag si Pangulong BonBonZ na 'kontrolado ang sitwasyon' habang lumilipad na ang private jet niya papuntang US base. Pinaratangan niyang si VP Sarita ang nagkalat ng kaguluhan.",
+          "Naglabas ng recorded broadcast si Director Rael Montoya na 'kontrolado ang sitwasyon' habang lumilipad na ang pribadong jet niya patungong offshore platform ng Helios Corp. Pinaratangan niyang si Dr. Lira Vergara ang nagsabotahe sa mga bodega.",
         image: "/story-day2.jpg",
-        caption: "Airstrip departure — private jet leaving Manila, day 2",
+        caption: "Airstrip departure — private jet leaving Lungsod ng Silangan, day 2",
       },
       {
         day: "DAY 2 (GABI)",
-        title: "Pagkawala ni Sarita",
+        title: "Pagkawala ni Dr. Lira",
         detail:
-          "Nawala si VP Sarita sa lahat ng opisyal na ulat. Walang nakakaalam kung nahuli, nakatakas, o nagtatago siya.",
+          "Nawala si Dr. Lira Vergara sa lahat ng opisyal na tracking log. Walang nakakaalam kung nahuli siya, nakatakas, o nagtatago sa isang safehouse.",
         image: "/story-day2-night.jpg",
         caption:
-          "Abandoned office — last known signal from VP Sarita, day 2 night",
+          "Abandoned lab office — last known signal from Dr. Lira Vergara, day 2 night",
       },
       {
         day: "DAY 3",
         title: "Pagbagsak ng Downtown",
         detail:
-          "Bumagsak ang downtown. Lumaban ang mga pulis, sundalo, at ordinaryong mamamayan gamit ang kahit anong sandata. Kuha ng huling buhay na reporter ang larawan sa sektor na ito.",
+          "Bumagsak ang downtown. Lumaban ang mga lokal na tanod, dating trooper, at ordinaryong mamamayan gamit ang kahit anong sandata. Kuha ng huling buhay na reporter ang larawan sa sektor na ito.",
         image: "/story-deadbody.jpg",
         caption: "Recovered photo — downtown sector, day 3 of the collapse",
       },
       {
         day: "DAY 5",
-        title: "Paglikas ng mga Ahente",
+        title: "Paglikas ng Helios Corp",
         detail:
-          "Dumating ang mga eroplano ng US — hindi para tumulong, kundi para kunin ang mga siyentipiko, sample, at dokumento. Ni isang sibilyan ay walang isinakay.",
+          "Dumating ang mga cargo plane ng Helios Bio-Logistics — hindi para mag-rescue ng sibilyan, kundi para kunin ang mga siyentipiko, lab sample, at server drive. Ni isang residente ay walang pinasakay.",
         image: "/story-day5.jpg",
-        caption: "Airstrip extraction — scientists & samples only, day 5",
+        caption: "Airstrip extraction — Helios scientists & samples only, day 5",
       },
       {
         day: "DAY 7",
         title: "Katahimikan",
         detail:
-          "Nagsara ang mga radyo. Naging tahimik ang buong bansa, maliban sa mga ungol at putok ng baril sa malayo.",
+          "Nagsara ang mga radyo. Naging tahimik ang buong Republika ng Luzania, maliban sa mga ungol at putok ng baril sa malayo.",
         image: "/story-day7.jpg",
         caption: "Dead frequency — silent city skyline, day 7",
       },
@@ -287,14 +287,14 @@ const copy = {
         tier: "Heavy Boss",
         img: "/enemies/mutant-brute.png",
         origin:
-          "Dating mga pulis at sundalong gumamit ng 'gamot' ng gobyerno. Namaga ang kalamnan at hindi na nakakaramdam ng sakit.",
+          "Dating mga armored enforcer ng CRD na gumamit ng combat stimulant ng Helios. Namaga ang kalamnan at hindi na nakakaramdam ng sakit.",
       },
       {
         name: "Mutant Tank",
         tier: "Toxic Boss",
         img: "/enemies/mutant-tank.png",
         origin:
-          "Mga namatay sa loob ng water treatment facility na dinumihan ng kemikal. Maitim at nakalalason ang lamang-loob.",
+          "Mga namatay sa loob ng water treatment facility na dinumihan ng chemical runoff. Maitim at nakalalason ang lamang-loob.",
       },
       {
         name: "Mutant Crusher",
@@ -308,7 +308,7 @@ const copy = {
         tier: "Subject 001",
         img: "/enemies/mutant-apex.png",
         origin:
-          "Ang unang tumanggap ng buong dosis sa lab. Pinakamalakas at pinakamatalino — hinahanap nito ang mga hindi kailanman kumain ng ayuda.",
+          "Ang unang tumanggap ng buong dosis sa lab ng Helios. Pinakamalakas at pinakamatalino — hinahanap nito ang mga hindi kailanman kumain ng rasyon.",
       },
     ],
     sec9Eyebrow: "// Section 09",
@@ -317,59 +317,73 @@ const copy = {
       "Sa gitna ng patay na lungsod, tatlong grupo ang nag-aagawan sa kapangyarihan at supply — habang unti-unting lumalabas ang lihim ng COMPLIANCE-7.",
     factions: [
       {
-        name: "Mga Rebelde",
+        name: "Mga Rebelde (Free Districts)",
         detail:
-          "Mga dating sundalo, estudyante, magsasaka, at manggagawang naghahanap ng katotohanan. Layunin nilang ilantad ang Proyektong Bigas at mabawi ang bansa.",
+          "Mga dating trooper, estudyante, mangingisda, at manggagawang naghahanap ng katotohanan. Layunin nilang ilantad ang Proyektong Bigas at mabawi ang Lungsod ng Silangan.",
       },
       {
-        name: "Gov't Remnants",
+        name: "CRD Remnants",
         detail:
-          "Mga natitirang opisyal na nagkukuta sa mga ligtas na gusali at ayaw maungkat ang kanilang mga kasalanan.",
+          "Mga natitirang enforcer at commander ng Direktorado na nagkukuta sa mga supply vault at ayaw mabunyag ang kontrata sa Helios Corp.",
       },
       {
         name: "Rival Survivors",
         detail:
-          "Mga naglalakbay na walang pinapanigan. Para sa kanila, supply at bala ang mas mahalaga kaysa katotohanan.",
+          "Mga naglalakbay na scavenger na walang pinapanigan. Para sa kanila, supply at bala ang mas mahalaga kaysa katotohanan.",
       },
     ],
     survivorQuotes: [
       {
-        name: "Soldier (Pilo)",
+        name: "Soldier",
         img: "/portrait-soldier.png",
         quote:
-          '"Sinabi ni Ate noong una pa. Pinahiya nila siya. Ngayon kami ang magbabayad."',
+          '"Wala nang darating na rescue. Hawakan mo ang linya o malulunod ang buong distrito."',
       },
       {
-        name: "Recon",
-        img: "/portrait-recon.png",
-        quote: '"Huwag mong kakainin ang kahit anong may tatak ng ayuda."',
+        name: "Kael Vergara",
+        img: "/portrait-kael.png",
+        quote:
+          '"Sinabi ni Ate noong una pa. Pinatahimik nila siya. Ngayon kami ang magbabayad."',
       },
       {
-        name: "Cyber",
-        img: "/portrait-cyber.png",
-        quote: '"Ginawa nila ako para sumunod. Ngayon pipiliin kong lumaban."',
+        name: "Dr. Lira Vergara",
+        img: "/portrait-lira.png",
+        quote:
+          '"Hindi gamot ang hindi mo masasabi kung ano ang laman — at ilalabas ko ang buong dossier."',
+      },
+      {
+        name: "Director Rael Montoya",
+        img: "/portrait-rael.png",
+        quote:
+          '"Kaayusan ang binili namin. Hindi nila sinabing buong lungsod ang kapalit."',
+      },
+      {
+        name: "Tactical Survivor",
+        img: "/portrait-survivor.png",
+        quote:
+          '"Huwag mong kakainin ang kahit anong may tatak ng CRD — at bantayan mo ang kakampi mo."',
       },
     ],
-    cyberLabel: "Lihim ng Cyber Suit · ",
-    cyberText:
-      "Si Cyber ay hindi basta powered armor — ginawa ang suit sa mismong lab ng COMPLIANCE-7. Ito ang dahilan kung bakit nasa kanya ang pinakamalaking sagot, at ang pinakamabigat na kasalanan.",
+    operativeNoteLabel: "Mga Playable Operative · ",
+    operativeNoteText:
+      "Lahat ng limang operative — Soldier, Kael, Lira, Rael, at Tactical Survivor — ay puwedeng laruin sa Survival, AI Battle Royale, at Online Multiplayer, kasama ang mga bagong mutant strain gaya ng Horror Stalker at Grimfang Dog.",
     collectiblesTitle: "Recovered Documents (Collectibles)",
     collectibles: [
-      '"Resibo ng Ayuda #00417" — listahan ng mga barangay na nabigyan ng unang batch.',
-      "Ulat ng isang nurse na unang nakapansin ng kakaibang pagbabago sa dugo.",
-      "Transcript ng tawag ng isang opisyal ng Palasyo sa Amerikanong ahente.",
-      "Talaarawan ng isang batang sabik na naghihintay sa pila ng ayuda.",
+      '"Resibo ng Rasyon #00417" — listahan ng mga distritong nabigyan ng unang batch.',
+      "Ulat ng isang clinic nurse na unang nakapansin ng kakaibang pagbabago sa dugo.",
+      "Transcript ng tawag ng isang Citadel officer sa isang Helios Bio-Logistics handler.",
+      "Talaarawan ng isang batang sabik na naghihintay sa pila ng rasyon sa Distrito Tres.",
     ],
     broadcastsTitle: "Radio Propaganda Towers",
     broadcasts: [
-      '"Kumain po tayo ng ayuda, mga kababayan. Ligtas po iyan."',
-      '"Huwag po kayong maniwala sa mga nagkakalat ng takot."',
-      '"Sa mga hindi pa nakakakuha, may natitira pa po sa barangay hall."',
+      '"Kumain po tayo ng rasyon ng Direktorado. Ligtas at nasuri po iyan."',
+      '"Huwag po kayong maniwala sa mga sabotahe at maling balita."',
+      '"Sa mga hindi pa nakakakuha, may natitira pang kahon sa district depot."',
     ],
     closingQuote:
-      '"Hindi ang virus ang pumatay sa bayan. Ang pumatay sa bayan ay ang mga nagpakain ng lason, at ang mga nagpasalamat pa."',
+      '"Hindi ang virus ang pumatay sa lungsod. Ang pumatay dito ay ang mga nagpakain ng lason — at ang mga nagpilit sa bayang magpasalamat pa."',
     closingTag: "Dito Nagsisimula ang Reboluzyon.",
-    ctaTitle1: "Alam mo na ang katotohanan.",
+    ctaTitle1: "Alam mo na ang kwento.",
     ctaTitle2: "Handa ka na bang lumaban?",
     ctaDesc:
       "Basahin ang Field Manual para sa armas at controls, o i-download na ang laro para simulan ang misyon.",
@@ -379,16 +393,16 @@ const copy = {
   en: {
     eyebrow: "// Classified Dossier · Case File: Proyekto Bigas",
     heroTitle1: "It wasn't the virus",
-    heroTitle2: "that killed the nation.",
+    heroTitle2: "that killed the city.",
     heroLead:
-      "Before the undead walked the streets, the Philippines was already drowning in corruption, secret foreign deals, and relief aid weaponized to silence the public. This is the full story of the 2036 collapse.",
+      "Before the undead walked the streets, the Luzania Civil Relief Directorate (CRD) held total control over rations, secret contracts with Helios Bio-Logistics, and relief boxes weaponized to quiet the districts. This is the fictional story of the 2036 collapse of Lungsod ng Silangan.",
     disclaimer:
-      "Work of fiction. All characters, agencies, and events are created for the game.",
+      "WORK OF FICTION: All characters, corporations, agencies, nations (Republic of Luzania), and events in REBOLUZYON are entirely fictional. Any resemblance to real persons, governments, or actual events is purely coincidental.",
     toc: [
       { href: "#characters", label: "Key Figures" },
-      { href: "#deal", label: "The Deal" },
-      { href: "#sarita", label: "Sarita & Pilo" },
-      { href: "#corruption", label: "Corruption & Aid" },
+      { href: "#deal", label: "The Contract" },
+      { href: "#whistleblower", label: "Lira & Kael" },
+      { href: "#corruption", label: "The Directorate & Aid" },
       { href: "#proyekto-bigas", label: "Project Rice" },
       { href: "#outbreak", label: "The Outbreak" },
       { href: "#timeline", label: "Day 0 – Day 7" },
@@ -398,146 +412,146 @@ const copy = {
     sec1Eyebrow: "// Section 01",
     sec1Title: "Key Figures",
     sec1Desc:
-      "Three names at the center of the collapse — the president who signed the deal, the vice president who refused, and the soldier searching for the truth.",
+      "Three names at the center of Lungsod ng Silangan's collapse — the director who signed the contract, the scientist who refused clearance, and the trooper searching for the truth.",
     keyCharacters: [
       {
-        name: "President BonBonZ",
-        role: "President of the Philippines",
-        tag: "Palace · Pilot Program",
+        name: "Director Rael Montoya",
+        role: "Head · Luzania Civil Relief Directorate (CRD)",
+        tag: "Citadel · Playable Operative",
         accent: "text-blood",
         border: "border-blood/40",
         detail:
-          "Signed a secret deal with the US in exchange for billions in 'development aid,' military hardware, and political protection. Used Project Rice to pacify public outrage.",
+          "Signed a secret contract with Helios Bio-Logistics in exchange for billions in credits, armored gear, and total supply-chain monopoly. Used Project Rice to pacify district unrest.",
       },
       {
-        name: "VP Sarita",
-        role: "Vice President",
-        tag: "The Dissenter · Missing",
+        name: "Dr. Lira Vergara",
+        role: "Chief Bio-Safety Auditor · CRD",
+        tag: "The Whistleblower · Playable Operative",
         accent: "text-ember",
         border: "border-ember/40",
         detail:
-          "The only official who read the full agreement and refused to sign the 'mass distribution protocol.' Publicly smeared, defunded, and blamed — before sending an encrypted message to Pilo.",
+          "The only biochemist who read the full contract annex and refused safety clearance for the 'mass distribution protocol.' Stripped of her license and framed for sabotage — before sending an encrypted distress signal to Kael.",
       },
       {
-        name: "Pilo (Soldier)",
-        role: "Protagonist · Former Soldier",
-        tag: "Playable Survivor",
+        name: "Kael Vergara",
+        role: "Protagonist · Former Rescue Trooper",
+        tag: "Frontline Sentinel · Playable Operative",
         accent: "text-foreground",
         border: "border-border",
         detail:
-          "Sarita's brother who left the military after refusing an order that endangered civilians. Never ate the relief aid out of sheer caution. Now he's hunting for Sarita and the truth.",
+          "Dr. Lira's brother who left the CRD Security Corps after refusing orders to abandon a civilian quarantine district. Survived by relying strictly on sealed MRE rations. Now he's hunting for Lira and the truth.",
       },
     ],
     sec2Eyebrow: "// Section 02 · 2031–2033",
-    sec2Title: "The Secret Deal & Unpunished Crimes",
+    sec2Title: "The Secret Contract & Covered-Up Incidents",
     sec2P1:
-      "After years of endless wars in Eastern Europe, the Middle East, and the Pacific, the United States was running out of money and troops. So they turned to a quieter weapon that didn't need bullets: ",
+      "After years of regional food and energy crises, private biotech conglomerate Helios Bio-Logistics expanded its reach. Behind its medical supply chains lay a quieter weapon that didn't need bullets: ",
     sec2P2a:
-      "Engineered to suppress dissent and numb anger, it worked in the lab. On prisoners of war, it backfired — instead of obedience, some subjects developed ",
+      "Engineered to suppress dissent and numb anger, it worked in the lab. On their offshore containment barges, it backfired — instead of compliance, some subjects developed ",
     sec2P2Highlight: "an insatiable, violent hunger",
     sec2P2b: ".",
     sec2P3a:
-      "Unwilling to scrap a multi-billion-dollar project, scientists looked for a country with weak oversight and a leader for sale. The offer reached ",
-    sec2P3Highlight: "President BonBonZ",
+      "Unwilling to scrap a multi-billion-credit project, Helios executives looked for a desperate emergency authority they could buy. The offer reached ",
+    sec2P3Highlight: "Director Rael Montoya",
     sec2P3b:
-      ': billions in "development aid," new weapons, and political immunity in exchange for a nationwide "Pilot Program."',
+      ': billions in "infrastructure stabilization" credits, new armored gear, and a ration monopoly in exchange for a nationwide "Pilot Program."',
     dossierCaption: "Leaked file — COMPLIANCE-7 Pilot Program Memorandum",
-    usCrimesTitle: "A History of Impunity",
-    usCrimes: [
-      "A foreign soldier killed a woman in Subic — serving only months inside their own base.",
-      "In Mindanao, a 'joint training' operation killed civilians and was written off as a 'collateral incident.'",
-      "Foreign ships dumped toxic waste and chemicals into Philippine waters with zero accountability.",
-      "Children of stationed troops abandoned without recognition.",
+    heliosIncidentsTitle: "Incidents Buried by Helios Corp",
+    heliosIncidents: [
+      "At Offshore Research Zone 4, a biolab containment breach was sealed off and labeled an 'industrial gas leak.'",
+      "In Puerto Verde, a private security convoy was linked to missing fishermen — buried as a 'maritime incident.'",
+      "Helios cargo tankers dumped chemical runoff along Luzania's coast with zero accountability.",
+      "Warehouse technicians who reported the strange smell in the rice shipments vanished from payroll records.",
     ],
-    usCrimesFooter:
-      'So when documents about the Pilot Program leaked, nobody believed them. The Palace called it "fake news."',
+    heliosIncidentsFooter:
+      'So when Pilot Program memos leaked, the Citadel broadcast tower quickly dismissed them as "baseless sabotage against the ration supply."',
     sec3Eyebrow: "// Section 03",
-    sec3Title: "Sarita, the Lone Dissenter",
+    sec3Title: "Dr. Lira Vergara, the Lone Dissenter",
     sec3Intro:
-      'VP Sarita stood in the middle of the cabinet — neither full ally nor open enemy. She was the only one who read the entire agreement and refused to witness the "mass distribution protocol."',
-    saritaQuote: '"It isn\'t medicine if you can\'t tell people what\'s inside."',
-    saritaAttacksTitle: "Character Assassination — Never Physical, Always Public",
-    saritaAttacks: [
-      "The Palace leaked fabricated reports accusing her office of 'ghost projects.'",
-      "State-aligned media painted her as incompetent to run her own department.",
-      "Former colleagues were paraded on camera to speak against her.",
-      "Her office budget was slashed and she was humiliated in front of the cabinet.",
-      "Whenever she questioned the Aid Program, the President replied: 'Ma'am, perhaps you have a personal agenda?'",
+      'Dr. Lira Vergara was an independent biochemist hired by the CRD to audit emergency rations. She was the only one who read the entire contract annex and refused safety clearance for the "mass distribution protocol."',
+    liraQuote: '"It isn\'t medicine if you can\'t tell people what\'s inside."',
+    liraAttacksTitle: "Silenced — On Paper & Over the Airwaves",
+    liraAttacks: [
+      "The Directorate revoked her lab license and accused her of 'sabotaging emergency supplies.'",
+      "Her laboratory's funding and district testing access were cut overnight.",
+      "Former lab staff were pressured into reading scripted statements calling her tests 'defective.'",
+      "Her safety reports were blocked on state broadcast towers and her office was sealed.",
+      "Whenever she questioned the Aid Program, Montoya replied: 'Doctor, order matters more than speculation.'",
     ],
-    piloEyebrow: "// The Message to Pilo",
-    piloTitle: "The Brother Who Walked Away",
-    piloP1:
-      "Pilo is a former soldier who left the service after refusing an order that put civilians in harm's way. He lived quietly, far from his family's political battles.",
-    piloP2:
-      "He never touched the relief goods — not because he knew about the poison, but out of habit and caution. That single habit kept him alive when the city fell.",
-    piloP3a:
-      "In the final hours before communications died, Sarita sent him an encrypted message. From that moment on, Pilo had one mission: ",
-    piloP3Highlight:
-      "find Sarita before the President's men do, and expose the truth.",
+    kaelEyebrow: "// The Message to Kael",
+    kaelTitle: "The Trooper Who Walked Away",
+    kaelP1:
+      "Kael Vergara is a former coastal rescue and tactical trooper who left the CRD Security Corps after refusing an order to abandon a civilian quarantine zone. He lived quietly along the coast of District Three.",
+    kaelP2:
+      "He never touched CRD rations — not because he knew about the poison, but because he lived on sealed military MREs out of habit and distrust of the Directorate. That single habit kept him alive when the city fell.",
+    kaelP3a:
+      "In the final hours before communications died, Dr. Lira sent him an encrypted distress signal. From that moment on, Kael had one mission: ",
+    kaelP3Highlight:
+      "find Dr. Lira before Directorate enforcers do, and expose the truth.",
     sec4Eyebrow: "// Section 04 · 2031–2035",
-    sec4Title: "Corruption & the Aid Cover-Up",
+    sec4Title: "The Directorate Monopoly & Aid Cover-Up",
     sec4Desc:
-      "Long before the US compound arrived, the system was already rotten. Every time a scandal broke, the Palace flooded the streets with relief aid to bury the headlines — until it stopped working.",
+      "Long before the Helios compound arrived, the Directorate controlled daily survival across the Republic of Luzania. Every time unrest flared, the Citadel flooded the districts with ration drops to calm the streets — until it stopped working.",
     corruptionActs: [
       {
-        title: "Ghost Flood Control & Roads",
+        title: "Crumbling Dikes & Infrastructure",
         detail:
-          "Billions paid out, yet neighborhoods stayed underwater and roads remained mud.",
+          "Emergency levies were collected in every district while coastal roads remained flooded and bridges fell apart.",
       },
       {
-        title: "Ghost Projects & Beneficiaries",
+        title: "Shell Quarantine Clinics",
         detail:
-          "Schools, bridges, and recipient lists that existed only on paper to pocket public funds.",
+          "Facilities listed on CRD ledgers with zero medicine, existing only to file fabricated health reports.",
       },
       {
-        title: "Contractor Kickbacks",
+        title: "Supply Contract Monopolies",
         detail:
-          "Allies and relatives won every bid while officials split the budget behind closed doors.",
+          "Only Citadel-backed brokers and Helios subsidiaries were allowed to import food and pharmaceuticals.",
       },
       {
-        title: "Fake Rice & Expired Medicine",
+        title: "Adulterated Grain & Expired Rations",
         detail:
-          "Warehouses stacked with sacks cut with grit and expired pills passed off as aid.",
+          "Depots stacked with cut rice sacks and expired tablets re-stamped as fresh relief packs.",
       },
       {
-        title: "Vote Buying & Political Dynasties",
+        title: "Mandatory Ration Cards",
         detail:
-          "Cash envelopes on election day and one family holding mayor to senator — guaranteeing zero prosecution.",
+          "No market purchase was allowed without a CRD barcode — tying every citizen's survival to Directorate depots.",
       },
       {
-        title: "Confidential Funds",
+        title: "Redacted Bio-Safety Audits",
         detail:
-          "Millions in secret slush funds spent without receipts or oversight.",
+          "Billions in emergency relief budgets spent without independent oversight under 'emergency security' seals.",
       },
     ],
-    coverupCol1: "Scandal",
-    coverupCol2: "Relief Aid Cover-Up",
+    coverupCol1: "Crisis / Unrest",
+    coverupCol2: "Relief Ration Cover-Up",
     coverupTable: [
       {
-        scandal: "Ghost flood control exposed",
-        ayuda: '"Emergency flood relief"',
+        scandal: "Flooded districts and broken drainage",
+        ayuda: '"Emergency Flood Ration Packs"',
       },
       {
-        scandal: "Allied contractor caught",
-        ayuda: '"Free rice for 4Ps"',
+        scandal: "Shell quarantine clinics exposed on ledgers",
+        ayuda: '"Free rice sacks for every district"',
       },
       {
-        scandal: "Confidential fund receipts leaked",
-        ayuda: '"Cash assistance for the poor"',
+        scandal: "Redacted bio-safety audit leaked",
+        ayuda: '"Special District Voucher Release"',
       },
       {
-        scandal: "Nationwide protests erupted",
-        ayuda: '"Presidential holiday packs"',
+        scandal: "Dockworker marches spread downtown",
+        ayuda: '"Directorate Unity Food Drive"',
       },
     ],
     turningPointLabel: "2034 Turning Point · ",
     turningPointText:
-      "When ordinary aid could no longer contain public anger — especially after whistleblowers exposed officials' luxury assets — the Palace accepted the US offer: stop hiding the theft, and ",
+      "When ordinary rations could no longer contain public anger — especially after drone photos revealed Citadel luxury bunkers and depot technicians spoke up — Montoya accepted the Helios Corp offer: stop hiding the failures, and ",
     turningPointHighlight: "remove the people's ability to feel anger at all.",
     sec5Eyebrow: "// Section 05 · Q3 2035",
     sec5Title: 'Project Rice: "Aid for the Nation"',
     sec5Desc:
-      "Citizens lined up under the blazing sun for free boxes. Some noticed the rice tasted and smelled strange, but when it's free, you eat it. Within months, street protests vanished and people stared blankly along the roads.",
+      "Residents of Lungsod ng Silangan lined up under the blazing sun for free boxes. Some noticed the rice tasted and smelled strange, but when you're hungry and it's free, you eat it. Within months, street protests vanished and people stared blankly along the roads.",
     ayudaCol1: "Relief Package Item",
     ayudaCol2: "True Contents",
     ayudaContents: [
@@ -550,27 +564,27 @@ const copy = {
         truth: "Compound pressed directly into the tablets",
       },
       {
-        item: '"Free rehab medication"',
+        item: '"Free calming medication"',
         truth:
-          "Spiked with blue crystal — a synthetic drug designed for rapid addiction and obedience",
+          "Spiked with blue crystal — a synthetic stimulant engineered for rapid addiction and compliance",
       },
       {
         item: "Canned goods & noodles",
         truth: "Trace levels of COMPLIANCE-7 mixed into the seasoning",
       },
     ],
-    ayudaCaption: "Barangay distribution stockpile — Ayuda Batch #00417",
+    ayudaCaption: "District depot stockpile — Ration Batch #00417",
     earlyEffectsTitle: "Early Warning Signs",
     earlyEffects: [
-      "Street rallies and protests suddenly went silent.",
-      "People stopped reacting to corruption news.",
-      'More citizens wandered the streets dazed, craving "medicine" at midnight.',
-      'Washington logged it as a "Successful Pilot"; Malacañang received its first shipment of new military hardware.',
+      "District rallies and street protests suddenly went silent.",
+      "Citizens stopped reacting to supply shortage reports.",
+      'More residents wandered the streets dazed, craving "medicine" at midnight.',
+      'Helios HQ logged a "Successful Pilot"; the Citadel received its first shipment of armored riot gear.',
     ],
     outbreakCaption:
-      "First wave — Metro Manila street sector, 40 minutes after Patient Zero",
+      "First wave — Lungsod ng Silangan street sector, 40 minutes after Patient Zero",
     sec6Eyebrow: "// Section 06 · The Breaking Point",
-    sec6Title: "When the Nation Overdosed",
+    sec6Title: "When the Districts Overdosed",
     sec6P1a:
       "They never accounted for how differently bodies would react. By year two, the compound had built up in the bloodstream. Those who overdosed on ",
     sec6P1Highlight: "blue crystal",
@@ -579,28 +593,28 @@ const copy = {
     sec6P2a: "The first recorded case was ",
     sec6P2Highlight1: "Mang Berting",
     sec6P2b:
-      ", a 54-year-old tricycle driver in Tondo. He collapsed in the aid line — and ",
+      ", a 54-year-old tricycle driver in District Three. He collapsed in the ration line — and ",
     sec6P2Highlight2: "stood back up forty minutes later",
     sec6P2c: ". It took a single night to tear through the city.",
-    sec6Footer: 'Official government report on night one: "Riot-related deaths."',
+    sec6Footer: 'Official Directorate report on night one: "Isolated unrest incidents."',
     sec7Eyebrow: "// Section 07 · The Collapse",
     sec7Title: "Seven Days: Day 0 – Day 7",
     sec7Desc:
-      "From the first cut livestreams to the president's escape and a nation left behind.",
+      "From the first cut livestreams to Director Montoya's escape and a city left behind.",
     timeline: [
       {
         day: "DAY 0",
         title: "First Reports",
         detail:
-          "Reports of 'violent drunks' surged across Manila, Cebu, and Davao. The government killed livestreams across social media.",
+          "Reports of 'violent civilians' surged across Lungsod ng Silangan, Puerto Verde, and Bayan ng Sur. The CRD killed cellular towers and livestreams.",
         image: "/story-day0.jpg",
-        caption: "Signal lost — live streams cut across Metro Manila, day 0",
+        caption: "Signal lost — live streams cut across Lungsod ng Silangan, day 0",
       },
       {
         day: "DAY 1",
         title: "Evacuation Route Alpha",
         detail:
-          "Evacuation was ordered, but the bridge was sealed. A burning jeepney on EDSA blocked two lanes — where the first recovered photo was taken.",
+          "Evacuation was ordered, but the main bridge was sealed. A burning jeepney on Avenida Norte blocked two lanes — where the first recovered photo was taken.",
         image: "/story-deadbody-2.jpg",
         caption: "Recovered photo — evacuation route, day 1",
       },
@@ -608,40 +622,40 @@ const copy = {
         day: "DAY 2",
         title: "Escape & Blame",
         detail:
-          "President BonBonZ announced 'the situation is under control' while his private jet took off for a US base. He blamed VP Sarita for sparking the chaos.",
+          "Director Rael Montoya aired a pre-recorded statement claiming 'the situation is under control' while his private jet took off for a Helios offshore platform. He blamed Dr. Lira Vergara for sabotaging the depots.",
         image: "/story-day2.jpg",
-        caption: "Airstrip departure — private jet leaving Manila, day 2",
+        caption: "Airstrip departure — private jet leaving Lungsod ng Silangan, day 2",
       },
       {
         day: "DAY 2 (NIGHT)",
-        title: "Sarita Vanishes",
+        title: "Dr. Lira Vanishes",
         detail:
-          "VP Sarita disappeared from all official logs. Nobody knows whether she was captured, escaped, or went underground.",
+          "Dr. Lira Vergara disappeared from all official tracking logs. Nobody knows whether she was captured, escaped, or went underground.",
         image: "/story-day2-night.jpg",
         caption:
-          "Abandoned office — last known signal from VP Sarita, day 2 night",
+          "Abandoned lab office — last known signal from Dr. Lira Vergara, day 2 night",
       },
       {
         day: "DAY 3",
         title: "Downtown Falls",
         detail:
-          "Downtown collapsed. Police, soldiers, and civilians fought with whatever weapons they could scavenge. The last surviving reporter captured this sector.",
+          "Downtown collapsed. Local watchmen, former troopers, and civilians fought with whatever weapons they could scavenge. The last surviving reporter captured this sector.",
         image: "/story-deadbody.jpg",
         caption: "Recovered photo — downtown sector, day 3 of the collapse",
       },
       {
         day: "DAY 5",
-        title: "Extraction",
+        title: "Helios Extraction",
         detail:
-          "US cargo planes landed — not to rescue citizens, but to extract scientists, samples, and server drives. Not a single civilian boarded.",
+          "Helios Bio-Logistics cargo planes landed — not to rescue residents, but to extract scientists, lab samples, and server drives. Not a single civilian boarded.",
         image: "/story-day5.jpg",
-        caption: "Airstrip extraction — scientists & samples only, day 5",
+        caption: "Airstrip extraction — Helios scientists & samples only, day 5",
       },
       {
         day: "DAY 7",
         title: "Dead Air",
         detail:
-          "Radio stations went silent. The entire country fell quiet, broken only by distant groans and gunfire.",
+          "Radio stations went silent. The entire Republic of Luzania fell quiet, broken only by distant groans and gunfire.",
         image: "/story-day7.jpg",
         caption: "Dead frequency — silent city skyline, day 7",
       },
@@ -656,7 +670,7 @@ const copy = {
         tier: "Heavy Boss",
         img: "/enemies/mutant-brute.png",
         origin:
-          "Former police and soldiers who took government-issued 'meds.' Swollen muscle mass, completely numb to pain.",
+          "Former CRD armored enforcers issued Helios combat stimulants. Swollen muscle mass, completely numb to pain.",
       },
       {
         name: "Mutant Tank",
@@ -677,7 +691,7 @@ const copy = {
         tier: "Subject 001",
         img: "/enemies/mutant-apex.png",
         origin:
-          "The very first lab subject given the full dose. Strongest and smartest of them all — it hunts survivors who never ate the aid.",
+          "The very first Helios lab subject given the full dose. Strongest and smartest of them all — it hunts survivors who never ate the rations.",
       },
     ],
     sec9Eyebrow: "// Section 09",
@@ -686,14 +700,14 @@ const copy = {
       "Inside the dead city, three factions fight over territory and supplies — while the truth behind COMPLIANCE-7 surfaces.",
     factions: [
       {
-        name: "The Rebels",
+        name: "The Rebels (Free Districts)",
         detail:
-          "Former soldiers, students, farmers, and workers fighting to expose Project Rice and reclaim the nation.",
+          "Former troopers, students, fishermen, and workers fighting to expose Project Rice and reclaim Lungsod ng Silangan.",
       },
       {
-        name: "Gov't Remnants",
+        name: "CRD Remnants",
         detail:
-          "Surviving officials barricaded inside fortified compounds, desperate to keep their crimes buried.",
+          "Surviving Directorate enforcers barricaded inside fortified supply vaults, desperate to keep the Helios contract buried.",
       },
       {
         name: "Rival Survivors",
@@ -703,42 +717,56 @@ const copy = {
     ],
     survivorQuotes: [
       {
-        name: "Soldier (Pilo)",
+        name: "Soldier",
         img: "/portrait-soldier.png",
         quote:
-          '"My sister warned them from the start. They humiliated her. Now we pay the price."',
+          '"No extraction is coming. Hold the street or the whole district goes under."',
       },
       {
-        name: "Recon",
-        img: "/portrait-recon.png",
-        quote: '"Never touch anything with a relief-aid stamp on it."',
+        name: "Kael Vergara",
+        img: "/portrait-kael.png",
+        quote:
+          '"My sister warned them from the start. They silenced her. Now we pay the price."',
       },
       {
-        name: "Cyber",
-        img: "/portrait-cyber.png",
-        quote: '"They built me to obey. Now I choose to fight."',
+        name: "Dr. Lira Vergara",
+        img: "/portrait-lira.png",
+        quote:
+          '"It isn\'t medicine if you can\'t tell people what\'s inside — and the full dossier will get out."',
+      },
+      {
+        name: "Director Rael Montoya",
+        img: "/portrait-rael.png",
+        quote:
+          '"We bought order. They never told us the price was the entire city."',
+      },
+      {
+        name: "Tactical Survivor",
+        img: "/portrait-survivor.png",
+        quote:
+          '"Never touch anything with a CRD ration stamp — and never turn your back on an ally."',
       },
     ],
-    cyberLabel: "Secret of the Cyber Suit · ",
-    cyberText:
-      "Cyber isn't ordinary powered armor — the suit was forged inside the COMPLIANCE-7 lab itself. That's why it holds the biggest answer, and the heaviest sin.",
+    operativeNoteLabel: "Playable Operatives · ",
+    operativeNoteText:
+      "All five operatives — Soldier, Kael, Lira, Rael, and Tactical Survivor — are playable across Wave Survival, AI Battle Royale, and Online Multiplayer, facing mutated horrors including the Horror Stalker and Grimfang Dogs.",
     collectiblesTitle: "Recovered Documents (Collectibles)",
     collectibles: [
-      '"Ayuda Receipt #00417" — manifest of barangays that received the first batch.',
-      "Field report from a nurse who first noticed abnormal bloodwork.",
-      "Call transcript between a Palace official and a US handler.",
-      "Diary of a child waiting in line for the relief box.",
+      '"Ration Receipt #00417" — manifest of districts that received the first batch.',
+      "Field report from a clinic nurse who first noticed abnormal bloodwork.",
+      "Call transcript between a Citadel officer and a Helios Bio-Logistics handler.",
+      "Diary of a child waiting in line at the District Three ration depot.",
     ],
     broadcastsTitle: "Radio Propaganda Towers",
     broadcasts: [
-      '"Eat the relief aid, countrymen. It is completely safe."',
-      '"Do not listen to those spreading fear."',
-      '"For those who haven\'t claimed yours, supplies remain at the barangay hall."',
+      '"Eat the Directorate rations, citizens. They are tested and safe."',
+      '"Do not listen to saboteurs spreading panic."',
+      '"For those who haven\'t claimed yours, boxes remain at the district depot."',
     ],
     closingQuote:
-      '"It wasn\'t the virus that killed the nation. It was those who served the poison — and forced us to say thank you."',
+      '"It wasn\'t the virus that killed the city. It was those who served the poison — and forced the districts to say thank you."',
     closingTag: "Here Begins the Revolution.",
-    ctaTitle1: "Now you know the truth.",
+    ctaTitle1: "Now you know the story.",
     ctaTitle2: "Are you ready to fight?",
     ctaDesc:
       "Read the Field Manual for weapons and controls, or download the game to start the mission.",
@@ -781,7 +809,7 @@ export function StoryContent() {
             {t.heroLead}
           </p>
           <p
-            className="mt-3 font-mono text-xs text-muted/80"
+            className="mt-4 max-w-2xl rounded-lg border border-ember/30 bg-surface/80 px-4 py-2.5 font-mono text-xs leading-5 text-muted"
             data-aos="fade-up"
             data-aos-delay={200}
           >
@@ -902,24 +930,24 @@ export function StoryContent() {
 
               <div className="rounded-xl border border-blood/40 bg-blood/5 p-5">
                 <p className="font-mono text-xs font-bold tracking-widest text-blood uppercase">
-                  {t.usCrimesTitle}
+                  {t.heliosIncidentsTitle}
                 </p>
                 <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
-                  {t.usCrimes.map((item) => (
+                  {t.heliosIncidents.map((item) => (
                     <li key={item}>· {item}</li>
                   ))}
                 </ul>
                 <p className="mt-3 font-mono text-xs text-foreground/80">
-                  {t.usCrimesFooter}
+                  {t.heliosIncidentsFooter}
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Section 03: Sarita & Pilo */}
+        {/* Section 03: Dr. Lira & Kael */}
         <section
-          id="sarita"
+          id="whistleblower"
           className="border-b border-border/60 py-16 sm:py-20"
         >
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
@@ -934,15 +962,15 @@ export function StoryContent() {
                 {t.sec3Intro}
               </p>
               <blockquote className="mt-5 border-l-4 border-ember pl-4 font-mono text-base font-bold text-foreground">
-                {t.saritaQuote}
+                {t.liraQuote}
               </blockquote>
 
               <div className="mt-6 rounded-xl border border-border bg-surface p-5">
                 <p className="font-mono text-xs font-bold tracking-widest text-blood uppercase">
-                  {t.saritaAttacksTitle}
+                  {t.liraAttacksTitle}
                 </p>
                 <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
-                  {t.saritaAttacks.map((a) => (
+                  {t.liraAttacks.map((a) => (
                     <li key={a}>· {a}</li>
                   ))}
                 </ul>
@@ -952,16 +980,16 @@ export function StoryContent() {
             <div data-aos="fade-left">
               <div className="rounded-xl border border-ember/40 bg-surface p-6 sm:p-8">
                 <p className="font-mono text-xs tracking-widest text-ember uppercase">
-                  {t.piloEyebrow}
+                  {t.kaelEyebrow}
                 </p>
-                <h3 className="mt-2 text-xl font-bold">{t.piloTitle}</h3>
+                <h3 className="mt-2 text-xl font-bold">{t.kaelTitle}</h3>
                 <div className="mt-4 space-y-4 text-sm leading-7 text-muted sm:text-base">
-                  <p>{t.piloP1}</p>
-                  <p>{t.piloP2}</p>
+                  <p>{t.kaelP1}</p>
+                  <p>{t.kaelP2}</p>
                   <p>
-                    {t.piloP3a}
+                    {t.kaelP3a}
                     <span className="font-semibold text-ember">
-                      {t.piloP3Highlight}
+                      {t.kaelP3Highlight}
                     </span>
                   </p>
                 </div>
@@ -1128,7 +1156,7 @@ export function StoryContent() {
             >
               <Image
                 src="/story-outbreak.jpg"
-                alt="Philippine street outbreak at night with abandoned jeepney and infected silhouettes"
+                alt="Lungsod ng Silangan street outbreak at night with abandoned jeepney and infected silhouettes"
                 width={1376}
                 height={768}
                 className="aspect-video w-full object-cover"
@@ -1290,9 +1318,14 @@ export function StoryContent() {
             ))}
           </div>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
             {t.survivorQuotes.map((s, i) => (
-              <div key={s.name} data-aos="fade-up" data-aos-delay={i * 80}>
+              <div
+                key={s.name}
+                data-aos="fade-up"
+                data-aos-delay={i * 70}
+                className="w-full md:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)]"
+              >
                 <div className="flex h-full items-center gap-4 rounded-xl border border-border bg-surface p-4">
                   <Image
                     src={s.img}
@@ -1320,9 +1353,9 @@ export function StoryContent() {
           >
             <p className="text-sm leading-6 text-muted">
               <span className="font-mono text-xs font-bold tracking-widest text-ember uppercase">
-                {t.cyberLabel}
+                {t.operativeNoteLabel}
               </span>
-              {t.cyberText}
+              {t.operativeNoteText}
             </p>
           </div>
 

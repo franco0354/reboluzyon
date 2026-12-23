@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "REBOLUZYON",
   description:
-    "A third-person zombie survival game built in Unity 6. Fight waves of the undead, scavenge for loot, and outlast rival survivors across a fallen Philippine city.",
+    "A tactical TPP/FPP zombie survival and online multiplayer game built in Unity 6. Fight Blood Moon hordes, mutant bosses, and rival survivors across Lungsod ng Silangan and Flooded Village.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

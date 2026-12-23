@@ -61,6 +61,14 @@ const termsSections = [
     ],
   },
   {
+    title: "Fictional work & non-affiliation",
+    items: [
+      "REBOLUZYON is entirely a work of fiction created for entertainment.",
+      "All characters, corporations, agencies, nations (including the Republic of Luzania and Lungsod ng Silangan), and events depicted in the game and on this website are fictional.",
+      "Any resemblance to real persons (living or dead), real governments, public officials, or actual events is purely coincidental and unintended.",
+    ],
+  },
+  {
     title: "Disclaimers & changes",
     items: [
       "The game is provided as-is — it's a work in progress and may contain bugs or change at any time.",

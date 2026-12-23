@@ -1,6 +1,6 @@
 # REBOLUZYON
 
-Official site for **REBOLUZYON** — a Unity 6 third-person zombie survival game set in a fallen Philippine city, taong 2036. Fight escalating waves of the undead, scavenge the ruins, and outgun rival survivors in Wave Survival or Battle Royale modes.
+Official site for **REBOLUZYON** (v0.1.23) — a Unity 6 TPP/FPP zombie survival & online multiplayer game set in Lungsod ng Silangan (Republic of Luzania, 2036) and Flooded Village. Fight Blood Moon hordes and mutant bosses across Wave Survival, AI Battle Royale, Online Multiplayer (Solo/Duo/Alliance), and Practice Range.
 
 ## Tech Stack
 
@@ -17,8 +17,8 @@ Hero · Story (classified dossier) · Game Modes · Features · Survivors · The
 
 `/api/download?file=exe|zip` resolves the real itch.io file URL server-side (fetches the game page for a CSRF token, POSTs to itch.io's file endpoint) and 307-redirects to it — so downloads start instantly with no itch.io redirect. Falls back to the itch.io page on any error.
 
-- `exe` — ReboluZyonSetup.exe (installer, 634 MB)
-- `zip` — zombiegame-windows.zip (portable, 746 MB)
+- `exe` — ReboluZyonSetup.exe (installer, ~231 MB, with built-in signed auto-updater)
+- `zip` — zombiegame-windows.zip (portable Windows archive)
 
 Game page: https://franco0354.itch.io/reboluzyon
 

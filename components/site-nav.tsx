@@ -54,9 +54,9 @@ const links: NavItem[] = [
     types: ["nav-forward"],
     children: [
       { href: "/story#characters", label: { fil: "Mga Tauhan", en: "Key Figures" } },
-      { href: "/story#deal", label: { fil: "Ang Kasunduan", en: "The Deal" } },
-      { href: "/story#sarita", label: { fil: "Si Sarita & Pilo", en: "Sarita & Pilo" } },
-      { href: "/story#corruption", label: { fil: "Korapsyon & Ayuda", en: "Corruption & Aid" } },
+      { href: "/story#deal", label: { fil: "Ang Kontrata", en: "The Contract" } },
+      { href: "/story#whistleblower", label: { fil: "Si Lira & Kael", en: "Lira & Kael" } },
+      { href: "/story#corruption", label: { fil: "Ang Direktorado & Ayuda", en: "The Directorate & Aid" } },
       { href: "/story#proyekto-bigas", label: { fil: "Proyektong Bigas", en: "Project Rice" } },
       { href: "/story#outbreak", label: { fil: "Ang Outbreak", en: "The Outbreak" } },
       { href: "/story#timeline", label: { fil: "Day 0 – Day 7", en: "Day 0 – Day 7" } },
@@ -76,9 +76,10 @@ const links: NavItem[] = [
       { href: "/docs#backpacks", label: { fil: "Mga Backpack", en: "Backpacks" } },
       { href: "/docs#consumables", label: { fil: "Consumables", en: "Consumables" } },
       { href: "/docs#economy", label: { fil: "Pera & Supply Machine", en: "Cash & Supply Machine" } },
+      { href: "/docs#bloodmoon", label: { fil: "Day/Night & Blood Moon", en: "Day/Night & Blood Moon" } },
       { href: "/docs#rounds", label: { fil: "Zombie Rounds", en: "Zombie Rounds" } },
       { href: "/docs#mutants", label: { fil: "Mga Mutant", en: "Mutants" } },
-      { href: "/docs#battleroyale", label: { fil: "Battle Royale", en: "Battle Royale" } },
+      { href: "/docs#battleroyale", label: { fil: "BR, Safe Zone & Alliance", en: "BR, Safe Zone & Alliance" } },
     ],
   },
 ];
@@ -173,7 +174,7 @@ export function SiteNav() {
         <Link
           href="/"
           transitionTypes={["nav-back"]}
-          className="flex items-center gap-2.5"
+          className="flex shrink-0 items-center gap-2.5"
         >
           <Image
             src={navLogo}
@@ -188,7 +189,7 @@ export function SiteNav() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center gap-5 lg:flex xl:gap-6">
           {links.map((l) =>
             l.children ? (
               <div
@@ -280,7 +281,7 @@ export function SiteNav() {
                 aria-current={
                   isActive(l) ? (l.id ? "location" : "page") : undefined
                 }
-                className={`relative text-sm transition-colors hover:text-ember ${
+                className={`relative whitespace-nowrap text-sm transition-colors hover:text-ember ${
                   isActive(l) ? "text-ember" : "text-muted"
                 }`}
               >
@@ -303,7 +304,7 @@ export function SiteNav() {
                   ? "location"
                   : undefined
               }
-              className={`rounded-md px-4 py-2 text-sm font-semibold text-black transition-colors ${
+              className={`whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold text-black transition-colors ${
                 pathname === "/" && activeSection === "download"
                   ? "bg-ember-dim ring-1 ring-ember/60"
                   : "bg-ember hover:bg-ember-dim"
@@ -350,7 +351,7 @@ export function SiteNav() {
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-md border border-border md:hidden"
+          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-md border border-border lg:hidden"
         >
           <span
             className={`h-0.5 w-5 bg-foreground transition-transform ${open ? "translate-y-2 rotate-45" : ""}`}
@@ -363,7 +364,7 @@ export function SiteNav() {
       </nav>
 
       {open && (
-        <div className="max-h-[80vh] overflow-y-auto border-t border-border bg-background px-4 py-4 md:hidden">
+        <div className="max-h-[80vh] overflow-y-auto border-t border-border bg-background px-4 py-4 lg:hidden">
           <div className="flex flex-col gap-1">
             {links.map((l) =>
               l.children ? (

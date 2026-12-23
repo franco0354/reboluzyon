@@ -12,10 +12,10 @@ export function SiteFooter() {
         <p className="font-mono text-xs tracking-widest uppercase">
           Rebolu<span className="text-ember">Zyon</span>
         </p>
-        <p className="text-xs">
+        <p className="text-center text-xs">
           {lang === "fil"
-            ? "Makaligtas sa pagbagsak. Manatiling buhay."
-            : "Survive the fall. Outlast the living."}
+            ? "Kathang-isip lamang. Lahat ng tauhan, ahensya, at pangyayari ay likha para sa laro."
+            : "Work of fiction. All characters, organizations, and events are entirely fictional."}
         </p>
         <nav className="flex items-center gap-5 text-xs">
           <Link href="/faq" className="transition-colors hover:text-ember">
